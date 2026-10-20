@@ -20,6 +20,15 @@ if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"   # or xelatex / lualatex w
 # Size of \normalsize in points, if your TERM_HEADER redefines it (default: size in TERM_FONT):
 # if (!exists("TEXT_PT"))   TEXT_PT = 7
 
-# Geometry and style overrides (see the variable list in core/fig_core.gpt):
-# if (!exists("MARGIN_L"))  MARGIN_L = 1.3
+# Margins (cm, from the figure edge to the frame) must hold the tic labels and the axis labels at
+# YOUR text size, or labels fall outside the page (make test fails on that). Smallest values
+# measured with these profiles (left / bottom), to which a margin of 0.1 cm was added:
+#     text size   7 pt   8 pt   10 pt   12 pt
+#     MARGIN_L    1.4    1.4    1.7     2.0
+#     MARGIN_B    1.0    1.0    1.2     1.4
+# With TIC_DIR = "out" add TIC_LEN to both. Wider tic labels or a title need more room.
+# if (!exists("MARGIN_L"))  MARGIN_L = 1.7
+# if (!exists("MARGIN_B"))  MARGIN_B = 1.2
+#
+# Other overrides (see the variable list at the top of core/fig_core.gpt):
 # if (!exists("TIC_LEN"))   TIC_LEN  = 0.15

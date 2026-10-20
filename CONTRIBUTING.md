@@ -1,0 +1,50 @@
+# Contributing
+
+Thanks for helping to make journal figures less painful. The most useful contributions are a new
+journal profile, a correction to the numbers of an existing one (with the source), and a fix for a
+case where a figure comes out wrong.
+
+## Before you start
+
+```sh
+make test       # builds and checks every journal x column count, the examples and the palette tool
+```
+
+It needs gnuplot, pdflatex, xelatex and poppler-utils (`pdfinfo`, `pdftotext`, `pdffonts`) for the
+figures, and python3 with numpy for the palette tool. It takes a few minutes. Do not send a change
+that makes it fail.
+
+## A new journal
+
+Follow [docs/adding-a-journal.md](docs/adding-a-journal.md). In short: copy `journals/_template.gpt`,
+fill in the values from the journal's guide, set margins that hold the labels at your text size,
+run `sh tests/run_tests.sh <name>`, and write `docs/journals/<name>.md` saying where every number
+comes from and what you could not verify.
+
+## Changing values or code
+
+- **Cite the source** (URL and date) in the profile header and in `docs/journals/`. A number from a
+  secondary source must say it is one.
+- **Keep the precedence**: a variable set by the user beats the profile, which beats the core
+  default. That is why every profile line is `if (!exists("X")) X = ...`. The two exceptions,
+  `colwidth()` and `COLS_HELP`, are explained in the template.
+- **No absolute paths** in tracked files (the test suite checks): use `FIG_ROOT`.
+- **Do not put a size or width check only in a comment.** If you add a rule a journal imposes (a
+  minimum line width, a minimum text size), add a check to `tests/` or say that it is not checked.
+- **Write down what you did not test.** The docs are only useful if "tested" means tested.
+
+## Tests
+
+`tests/run_tests.sh` is the runner; `check_pdf.sh`, `check_order.sh` and `check_scale.sh` are its
+checks; `test_layout.gpt`, `test_lines.gpt` and `test_fonts.gpt` are the figures. If you add a
+figure, make sure its check can fail: break the thing it guards and see it fail. Several of this
+suite's checks had silently passed on everything (or never run) before that was done.
+
+The palette tool has its own `unittest` tests (`make test-palette`). `core/palette.gpt` is generated
+from `tools/palette_check/palette_check.py`: edit the palette there and run `make palette`, never
+edit the `.gpt` by hand (a test compares them).
+
+## Licence
+
+By contributing you agree that your contribution is released under the MIT licence of the
+project (see [LICENSE](LICENSE)). Do not add copies of a publisher's artwork guide: link them.

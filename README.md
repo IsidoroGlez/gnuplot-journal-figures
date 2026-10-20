@@ -55,6 +55,13 @@ The comments at the top of each file in `journals/` summarise the same.
 A column count a journal does not offer is refused: the script stops with an error and writes
 nothing. Use `WIDTH = <cm>` to set a width by hand.
 
+## Documentation
+
+[Getting started](docs/getting-started.md) · [Customizing](docs/customizing.md) ·
+[Adding a journal](docs/adding-a-journal.md) · [Transparency](docs/transparency.md) ·
+[Troubleshooting](docs/troubleshooting.md) · per-journal notes in `docs/journals/` ·
+[Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
 ## Examples
 
 Three small figures built only from known functions, each a plain gnuplot script you can copy:
@@ -168,7 +175,7 @@ that every variant is derived correctly, that the default palette stays distingu
   session inherits the first one's settings.
 - **The output is written in the current directory.** gnuplot writes the file name you give to
   `set output` into `\includegraphics`, so compile from the directory that holds the `.tex`.
-- **No transparency.** `epslatex` has none; use patterned fills instead.
+- **No transparency.** `epslatex` has none; use patterned fills, or see [docs/transparency.md](docs/transparency.md) for `cairolatex`.
 - **Legend width.** gnuplot measures legend entries from the raw LaTeX string, so entries with
   formulas can misalign their samples; `KEY_WIDTH` (negative to shrink) corrects it.
 - **Problems?** See [docs/troubleshooting.md](docs/troubleshooting.md) (missing font, cut-off labels, ...).
@@ -183,7 +190,7 @@ core/       fig_core.gpt (settings and terminal), style.gpt (set commands, PT/LB
 journals/   aps.gpt, nature.gpt, pnas.gpt, _template.gpt (start of a new journal)
 tests/      test figures, checks and the runner (run_tests.sh)
 examples/   three example figures and build.sh
-docs/       per-journal notes (docs/journals/) and troubleshooting
+docs/       getting started, customizing, adding a journal, per-journal notes, troubleshooting
 tools/palette_check/   palette checker and generator of core/palette.gpt, with its tests
 ```
 
