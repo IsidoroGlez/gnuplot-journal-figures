@@ -34,10 +34,10 @@ xelatex myfig.tex        # pdflatex for APS; see the table below
 
 - gnuplot with the `epslatex` terminal (developed and tested with gnuplot 6.0).
 - TeX Live (or similar) with `pdflatex`, `xelatex`, `amsmath`, `fontspec`, `mathastext`, `epstopdf`.
-- For Nature and PNAS: a font that `fontspec` resolves as **"Helvetica"**.
-  (Both journals ask for Helvetica or Arial.) If `xelatex` says it cannot find it, a
-  metric-compatible clone such as TeX Gyre Heros or Nimbus Sans can be aliased to that name
-  with fontconfig; a troubleshooting guide is still to be written.
+- For Nature and PNAS: a font that `fontspec` calls **"Helvetica"** (both journals ask for Helvetica
+  or Arial). Without it `xelatex` stops with "The font "Helvetica" cannot be found". A clone works
+  if you name it: `SANS_FONT = "Nimbus Sans"` or `"TeX Gyre Heros"` (both tested) before loading
+  `core/fig_core.gpt`; see [troubleshooting](docs/troubleshooting.md).
 - For `make test`: `pdfinfo`, `pdftotext`, `pdffonts` (poppler-utils) and a POSIX shell.
 
 ## Journals
@@ -49,7 +49,9 @@ xelatex myfig.tex        # pdflatex for APS; see the table below
 | `pnas`     | 1 = 8.7, 1.5 = 11.4, 2 = 17.8 cm       | Helvetica 8 pt               | xelatex  | PNAS digital art guide (widths, text 6-8 pt, lines >= 0.25 pt). |
 | (none)     | 1 = 8.5 cm, 2 = 17.5 cm                | Computer Modern, 10 pt       | pdflatex | Generic defaults, not tied to a journal. |
 
-The comments at the top of each file in `journals/` list what was checked and what was not.
+Per-journal notes, with what each guide says and what was and was not checked:
+[APS](docs/journals/aps.md), [Nature](docs/journals/nature.md), [PNAS](docs/journals/pnas.md).
+The comments at the top of each file in `journals/` summarise the same.
 A column count a journal does not offer is refused: the script stops with an error and writes
 nothing. Use `WIDTH = <cm>` to set a width by hand.
 
@@ -66,7 +68,7 @@ The full list, with defaults, is at the top of [`core/fig_core.gpt`](core/fig_co
 | Text       | `TEXT_PT`, `LABEL_PT`, `TITLE_PT`, `XLABEL_OFFSET`, `YLABEL_OFFSET` |
 | Legend     | `KEY_POS`, `KEY_BOX`, `KEY_SPACING`, `KEY_SAMPLEN`, `KEY_WIDTH` |
 | Data       | `LINE_LW`, `POINT_SIZE`, `PALETTE` |
-| Terminal   | `TERM_FONT`, `TERM_LW`, `TERM_HEADER`, `TEX_ENGINE` |
+| Terminal   | `TERM_FONT`, `TERM_LW`, `TERM_HEADER`, `TEX_ENGINE`, `SANS_FONT` (Nature, PNAS) |
 
 Precedence: your variable, then the journal profile, then the core default.
 
@@ -136,6 +138,7 @@ text sizes from 5 to 24 pt, Greek letters and formulas. The runner checks automa
 - `PT(n, ...)` really gives n points, and the unwrapped text equals `TEXT_PT`;
 - Nature's 5/6/7 pt macros come out as 5, 6 and 7 pt;
 - invalid column counts are refused without leaving files;
+- Nature and PNAS still build with `SANS_FONT = "Nimbus Sans"` when Helvetica is not available;
 - no absolute paths in the tracked files.
 
 `make test-palette` checks the colour-difference code against published CIEDE2000 reference values,
@@ -151,6 +154,7 @@ that every variant is derived correctly, that the default palette stays distingu
 - **No transparency.** `epslatex` has none; use patterned fills instead.
 - **Legend width.** gnuplot measures legend entries from the raw LaTeX string, so entries with
   formulas can misalign their samples; `KEY_WIDTH` (negative to shrink) corrects it.
+- **Problems?** See [docs/troubleshooting.md](docs/troubleshooting.md) (missing font, cut-off labels, ...).
 - **A title needs room.** The default `MARGIN_T` (0.3 cm) leaves none; raise it when you use one.
 - **Nature and PNAS need `xelatex`/`lualatex`**; the Nature font size in `TERM_FONT` is 8 because
   the LaTeX class has no 7 pt size (the text itself is 7 pt).
@@ -161,6 +165,7 @@ that every variant is derived correctly, that the default palette stays distingu
 core/       fig_core.gpt (settings and terminal), style.gpt (set commands, PT/LBL/TTL), palette.gpt
 journals/   aps.gpt, nature.gpt, pnas.gpt, _template.gpt (start of a new journal)
 tests/      test figures, checks and the runner (run_tests.sh)
+docs/       per-journal notes (docs/journals/) and troubleshooting
 tools/palette_check/   palette checker and generator of core/palette.gpt, with its tests
 ```
 

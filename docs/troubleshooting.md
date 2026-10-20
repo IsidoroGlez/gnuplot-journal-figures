@@ -1,0 +1,69 @@
+# Troubleshooting
+
+## Font "Helvetica" cannot be found
+
+Nature and PNAS set their text in Helvetica through `fontspec`, so `xelatex` stops with
+
+```
+! Package fontspec Error: The font "Helvetica" cannot be found.
+```
+
+when no font with that name is installed. A fontconfig alias from Helvetica to a clone does **not**
+help (tried with Nimbus Sans): `fontspec` needs a font that exists under the name it is given.
+Name the clone instead, before loading `core/fig_core.gpt`:
+
+```gnuplot
+SANS_FONT = "Nimbus Sans"      # or "TeX Gyre Heros"; both tested. Other names fontspec can find should work too
+```
+
+List what is installed with `fc-list : family | sort -u`. The figure then embeds the clone
+(e.g. `NimbusSans-Regular`, `TeXGyreHeros-Regular`); `make test` checks the Nimbus Sans case when it
+is present. Margins were measured with Helvetica and Nimbus Sans; with another clone, check that the labels are inside the page.
+Only `xelatex` was tried.
+
+To test a font in isolation:
+
+```latex
+\documentclass{article}
+\usepackage{fontspec}
+\setsansfont{Helvetica}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+Helvetica regular: 0123456789 \textbf{bold} \textit{italic}
+\end{document}
+```
+
+## An axis label is missing or cut off
+
+The margins are in centimetres and must hold the tic labels and the axis label. Labels that fall
+completely outside the figure vanish from the PDF without any message. Raise `MARGIN_L` or
+`MARGIN_B` (set them before loading `fig_core.gpt`). The defaults hold labels such as `-0.8` at the
+profile's text size; wider tic labels, a larger text size or a title (`MARGIN_T`) need more room.
+`make test` fails when a label leaves the page.
+
+## `File size7.clo not found`
+
+gnuplot loads the LaTeX class with the size you give in `TERM_FONT` (`"family,size"`), and the
+class has only some sizes (8, 10 and 12 are used by the profiles here and work; 7 does not exist). Use an available size in
+`TERM_FONT` and set the real text size with `\normalsize` in the header and `TEXT_PT`
+(as the Nature profile does).
+
+## `ERROR: C=... not allowed for this journal`
+
+The column count is not one of the journal's widths; the message lists the valid ones. Use
+`WIDTH = <cm>` to set a width by hand.
+
+## The picture is missing or LaTeX cannot find `-inc`
+
+gnuplot writes the name you give to `set output` into `\includegraphics`. Give a plain file name
+(`OUTNAME = "fig1"`, no directory) and compile from the directory that holds the `.tex`.
+
+## Legend samples are misaligned
+
+gnuplot measures legend entries from the raw LaTeX text (`$x^{0.7}$`), not from what is typeset.
+Use `KEY_WIDTH` (negative to shrink the key) or `KEY_SPACING` / `KEY_SAMPLEN`.
+
+## Text set with `PT()` is not where I put it
+
+Text wrapped in a size is centred on its anchor, not aligned. Use the `center` keyword, or
+compensate the position.

@@ -51,6 +51,24 @@ for j in $journals; do
     done
 done
 
+# Nature and PNAS without Helvetica: with SANS_FONT set to a clone the figure must still build
+# (only system fonts visible; skipped when /usr/share/fonts or Nimbus Sans is not there)
+if [ -d /usr/share/fonts ] && fc-list 2>/dev/null | grep -qi "nimbus sans"; then
+    mkdir -p nimbus
+    for j in nature pnas; do
+        case " $journals " in *" $j "*) ;; *) continue ;; esac
+        tn=${j}_1_layout
+        out=$(cd nimbus && FONTCONFIG_FILE="$root/tests/fontconfig-system-fonts-only.conf" \
+              gnuplot -e "JOURNAL='$j'; C=1; FIG_ROOT='$root'; SANS_FONT='Nimbus Sans'" "$root/tests/test_layout.gpt" 2>&1)
+        w=$(sed -n 's/^W=//p' "nimbus/$tn.meta"); h=$(sed -n 's/^H=//p' "nimbus/$tn.meta")
+        if (cd nimbus && FONTCONFIG_FILE="$root/tests/fontconfig-system-fonts-only.conf" xelatex -interaction=batchmode "$tn.tex" >/dev/null 2>&1) \
+           && res=$("$root/tests/check_pdf.sh" "nimbus/$tn.pdf" "$w" "$h" coordinate:2) \
+           && pdffonts "nimbus/$tn.pdf" | grep -q "NimbusSans" && ! pdffonts "nimbus/$tn.pdf" | grep -qi "Helvetica"; then
+            ok "$j with SANS_FONT='Nimbus Sans' and no Helvetica builds and embeds Nimbus Sans"
+        else bad "$j with SANS_FONT='Nimbus Sans': ${res:-xelatex failed (see build/nimbus/$tn.log)} $out"; fi
+    done
+else echo "skip SANS_FONT fallback test (no /usr/share/fonts or Nimbus Sans)"; fi
+
 # no absolute or personal paths in tracked files (this script excluded: it holds the pattern)
 if (cd "$root" && git grep -InE '(/mnt/[a-z]/|/home/[a-z]|[A-Za-z]:\\\\)' -- . ':!tests/run_tests.sh') >/dev/null 2>&1; then
     bad "absolute paths found in tracked files"

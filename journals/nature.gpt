@@ -18,9 +18,13 @@ COLS_HELP = "1 (88 mm) or 2 (180 mm)"
 if (!exists("TERM_FONT"))   TERM_FONT   = "default,8"
 if (!exists("TERM_LW"))     TERM_LW     = 1.0
 if (!exists("TEXT_PT"))     TEXT_PT     = 7          # what \normalsize is set to in the header below
+# Sans font as fontspec names it. The journals ask for Helvetica or Arial; if Helvetica is not
+# installed, a metric-compatible clone can be given by name, e.g. SANS_FONT = "Nimbus Sans" or
+# "TeX Gyre Heros" (both tested; set it before loading fig_core.gpt).
+if (!exists("SANS_FONT"))   SANS_FONT   = "Helvetica"
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "xelatex"
 if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\
-    \\setsansfont{Helvetica}[Scale=0.92]\n\
+    \\setsansfont{".SANS_FONT."}[Scale=0.92]\n\
     \\renewcommand{\\familydefault}{\\sfdefault}\n\
     \\renewcommand{\\normalsize}{\\fontsize{7}{8}\\selectfont}\n\
     \\usepackage{amsmath}\n\
@@ -37,6 +41,6 @@ if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\
 
 # 7 pt text, thin frame: tighter geometry than the generic defaults
 if (!exists("MARGIN_L"))    MARGIN_L  = 1.4
-if (!exists("MARGIN_B"))    MARGIN_B  = 0.8
+if (!exists("MARGIN_B"))    MARGIN_B  = 1.0
 if (!exists("BORDER_LW"))   BORDER_LW = 0.5
 if (!exists("TIC_LEN"))     TIC_LEN   = 0.1
