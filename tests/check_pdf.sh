@@ -1,7 +1,11 @@
 #!/bin/sh
-# Usage: check_pdf.sh file.pdf width_cm height_cm
-# Checks: one page, page size = nominal (+-0.1 mm), every font embedded, no Type 3 fonts.
-pdf=$1; w=$2; h=$3
+# Usage: check_pdf.sh file.pdf width_cm height_cm [word:count ...]
+# Checks: one page, page size = nominal (+-0.1 mm), every font embedded, no Type 3 fonts,
+# no word outside the page, and each given word present exactly `count` times.
+# (pdftotext silently drops words that lie entirely outside the page, so a label pushed out
+# completely is only detected through the expected word counts.)
+pdf=$1; w=$2; h=$3; shift 3
+expected="$*"
 fail=0
 [ -f "$pdf" ] || { echo "FAIL $pdf: not generated"; exit 1; }
 
@@ -27,4 +31,9 @@ out=$(pdftotext -bbox "$pdf" - | awk -F'"' '
     /<word / { if ($2 < -0.5 || $4 < -0.5 || $6 > pw + 0.5 || $8 > ph + 0.5) { n++; w = $0; sub(/.*">/, "", w); sub(/<.*/, "", w); bad = bad " " w } }
     END { if (n) print n " word(s) outside the page:" bad }')
 [ -z "$out" ] || { echo "FAIL $pdf: $out"; fail=1; }
+for wc in $expected; do
+    word=${wc%:*}; want=${wc#*:}
+    got=$(pdftotext -bbox "$pdf" - | grep -c ">$word</word>")
+    [ "$got" = "$want" ] || { echo "FAIL $pdf: word \"$word\" found $got times, expected $want (label missing?)"; fail=1; }
+done
 exit $fail

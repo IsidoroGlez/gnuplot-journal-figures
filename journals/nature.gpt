@@ -36,7 +36,7 @@ if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\
     \\newcommand{\\NatSymbol}[1]{{\\usefont{U}{psy}{m}{n}\\symbol{#1}}}"
 
 # 7 pt text, thin frame: tighter geometry than the generic defaults
-if (!exists("MARGIN_L"))    MARGIN_L  = 1.0
+if (!exists("MARGIN_L"))    MARGIN_L  = 1.4
 if (!exists("MARGIN_B"))    MARGIN_B  = 0.8
 if (!exists("BORDER_LW"))   BORDER_LW = 0.5
 if (!exists("TIC_LEN"))     TIC_LEN   = 0.1

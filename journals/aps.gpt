@@ -21,5 +21,5 @@ if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage{amsmath}"
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"
 
 # 12 pt text needs more room than the generic defaults
-if (!exists("MARGIN_L"))    MARGIN_L = 1.6
+if (!exists("MARGIN_L"))    MARGIN_L = 2.0
 if (!exists("MARGIN_B"))    MARGIN_B = 1.4   # 1.2 pushes the x label out of the figure (found by tests/check_pdf.sh)

@@ -25,6 +25,6 @@ if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\
     \\usepackage{amsmath}\n\
     \\usepackage[italic,symbolgreek,defaultmathsizes]{mathastext}"
 
-if (!exists("MARGIN_L"))    MARGIN_L = 1.1
+if (!exists("MARGIN_L"))    MARGIN_L = 1.4
 if (!exists("MARGIN_B"))    MARGIN_B = 0.9
 if (!exists("TIC_LEN"))     TIC_LEN  = 0.12

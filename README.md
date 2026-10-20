@@ -1,0 +1,168 @@
+# gnuplot figures for journals
+
+Ready-made gnuplot (`epslatex`) settings that produce **standalone PDF figures at the exact
+column width, font and line widths a journal asks for**, so you start from a concrete base
+(size, margins, fonts, tics, colours) instead of from an empty script.
+
+A figure is your normal gnuplot script plus six lines at the top:
+
+```gnuplot
+FIG_ROOT = "/path/to/this/repo"     # where core/ and journals/ are
+JOURNAL  = "nature"                 # aps | nature | pnas | (your own, see journals/_template.gpt)
+C        = 1                        # number of columns (the profile says which values are allowed)
+R        = 0.75                     # height / width
+OUTNAME  = "myfig"                  # writes myfig.tex in the current directory
+load FIG_ROOT."/core/fig_core.gpt"
+
+set xlabel 'Time (s)'
+set ylabel 'Amplitude (a.u.)'
+set label PT(6, '(a)') at graph 0.08, 0.92 center    # text at exactly 6 pt
+set xrange [0:2*pi]; set samples 400
+plot sin(x)   title '$\sin x$', \
+     sin(2*x) title '$\sin 2x$'
+set output
+```
+
+```sh
+gnuplot myfig.gp
+xelatex myfig.tex        # pdflatex for APS; see the table below
+```
+
+`myfig.pdf` is the figure, with the page size equal to the figure size.
+
+## Requirements
+
+- gnuplot with the `epslatex` terminal (developed and tested with gnuplot 6.0).
+- TeX Live (or similar) with `pdflatex`, `xelatex`, `amsmath`, `fontspec`, `mathastext`, `epstopdf`.
+- For Nature and PNAS: a font that `fontspec` resolves as **"Helvetica"**.
+  (Both journals ask for Helvetica or Arial.) If `xelatex` says it cannot find it, a
+  metric-compatible clone such as TeX Gyre Heros or Nimbus Sans can be aliased to that name
+  with fontconfig; a troubleshooting guide is still to be written.
+- For `make test`: `pdfinfo`, `pdftotext`, `pdffonts` (poppler-utils) and a POSIX shell.
+
+## Journals
+
+| `JOURNAL`  | `C` and width                          | Text                         | Engine   | Source of the numbers |
+|------------|----------------------------------------|------------------------------|----------|-----------------------|
+| `aps`      | 1 = 8.5 cm, 2 = 17.15 cm               | Computer Modern, 12 pt       | pdflatex | One column: [APS style basics](https://journals.aps.org/authors/style-basics) (8.5 cm). Two columns: not published there; 17.15 cm (6.75 in) is taken from secondary sources. |
+| `nature`   | 1 = 8.8 cm, 2 = 18.0 cm                | Helvetica 7 pt               | xelatex  | Nature Portfolio artwork guide (88 / 180 mm, text 5-7 pt). |
+| `pnas`     | 1 = 8.7, 1.5 = 11.4, 2 = 17.8 cm       | Helvetica 8 pt               | xelatex  | PNAS digital art guide (widths, text 6-8 pt, lines >= 0.25 pt). |
+| (none)     | 1 = 8.5 cm, 2 = 17.5 cm                | Computer Modern, 10 pt       | pdflatex | Generic defaults, not tied to a journal. |
+
+The comments at the top of each file in `journals/` list what was checked and what was not.
+A column count a journal does not offer is refused: the script stops with an error and writes
+nothing. Use `WIDTH = <cm>` to set a width by hand.
+
+## What you can adjust
+
+Every setting is a variable. Set it **before** loading `core/fig_core.gpt` to override the
+journal's value, or set it afterwards and re-run `load FIG_ROOT."/core/style.gpt"`.
+The full list, with defaults, is at the top of [`core/fig_core.gpt`](core/fig_core.gpt):
+
+| Area       | Variables |
+|------------|-----------|
+| Margins (cm) | `MARGIN_L`, `MARGIN_R`, `MARGIN_B`, `MARGIN_T` |
+| Frame, tics | `BORDER`, `BORDER_LW`, `TIC_LEN` (cm), `MTIC_RATIO`, `TIC_DIR`, `TIC_MIRROR`, `MINOR_TICS`, `TIC_FORMAT`, `GRID` |
+| Text       | `TEXT_PT`, `LABEL_PT`, `TITLE_PT`, `XLABEL_OFFSET`, `YLABEL_OFFSET` |
+| Legend     | `KEY_POS`, `KEY_BOX`, `KEY_SPACING`, `KEY_SAMPLEN`, `KEY_WIDTH` |
+| Data       | `LINE_LW`, `POINT_SIZE`, `PALETTE` |
+| Terminal   | `TERM_FONT`, `TERM_LW`, `TERM_HEADER`, `TEX_ENGINE` |
+
+Precedence: your variable, then the journal profile, then the core default.
+
+### Text sizes
+
+Tic labels and legend entries use the profile's `\normalsize` (`TEXT_PT` points). Any other text
+can be set at an exact size in points, in every journal:
+
+```gnuplot
+set label PT(5, 'small note') at 1,2 center
+set xlabel LBL('x')        # LABEL_PT = 7 sets the size of all axis labels
+```
+
+Text wrapped in a size is **centred** on its anchor by gnuplot instead of being left-aligned, so
+give such labels the `center` keyword. Tic labels and legend entries are deliberately not
+wrapped: it would break their alignment.
+
+### Line widths
+
+In `epslatex`, `lw 1` is **0.25 pt**; the effective width is `lw * TERM_LW * 0.25 pt`. APS asks for
+curves of at least 0.5 pt (its profile uses `TERM_LW = 2`); PNAS for at least 0.25 pt.
+
+### Colours
+
+`core/palette.gpt` defines `color_c1` ... `color_c9`: the colour-blind-friendly Okabe-Ito palette
+with the yellow replaced by a wine red (`0x882255`) for contrast on white. Linetypes 1-8 use it
+(black, blue, vermilion, green, reddish purple, sky blue, orange, wine; `c9` is white, for use over
+other colours). `PALETTE = 1..4` loads the same colours as seen in grayscale, protanopia,
+deuteranopia and tritanopia, to check how a figure reads for those readers (APS also requires
+figures to work in grayscale print).
+
+`core/palette.gpt` is **generated** by `tools/palette_check/palette_check.py` (needs numpy), which
+is also the tool to try your own palette:
+
+```sh
+python3 tools/palette_check/palette_check.py                    # report on the default palette
+python3 tools/palette_check/palette_check.py --colors "#000000,#E69F00,#56B4E9" --png out/
+python3 tools/palette_check/palette_check.py --check --min-de 10   # exit status 1 if two colours are too close
+python3 tools/palette_check/palette_check.py --de 2000          # CIEDE2000 instead of CIE76
+make palette                                                    # rewrite core/palette.gpt after editing the palette
+```
+
+It prints, for normal vision, grayscale, protanopia, deuteranopia and tritanopia, the smallest
+colour difference (Delta E) and the pairs that fall below the threshold; `--png DIR` draws the
+colours and the full Delta E matrix of every variant, and `--json FILE` saves the report. The
+default palette keeps every pair at Delta E (CIE76) >= 10 in normal vision and in the three colour
+blindness simulations; in grayscale some pairs are close (as with any 8 colours on one brightness
+axis), which is why `--check` ignores grayscale unless you add `--check-gray`.
+
+## Tests
+
+```sh
+make test           # everything below
+make test-fig       # needs gnuplot, pdflatex, xelatex and poppler-utils; takes a few minutes
+make test-palette   # palette checker (python3 + numpy; matplotlib for the PNG test)
+make clean          # removes build/
+```
+
+For each journal and each column count (and the core defaults) three test figures are built in
+`build/` (`layout`, `lines`, `fonts`) and compiled with the engine the profile asks for.
+Look at the PDFs to see what you get: frame and tics, line widths and point types and sizes,
+text sizes from 5 to 24 pt, Greek letters and formulas. The runner checks automatically:
+
+- page size equals the nominal size (0.1 mm);
+- all fonts embedded, no Type 3 fonts;
+- no text outside the page, and both axis labels present;
+- `PT(n, ...)` really gives n points, and the unwrapped text equals `TEXT_PT`;
+- Nature's 5/6/7 pt macros come out as 5, 6 and 7 pt;
+- invalid column counts are refused without leaving files;
+- no absolute paths in the tracked files.
+
+`make test-palette` checks the colour-difference code against published CIEDE2000 reference values,
+that every variant is derived correctly, that the default palette stays distinguishable, and that
+`core/palette.gpt` is exactly what the program generates.
+
+## Limitations
+
+- **One journal per gnuplot run.** Variables survive a `load`, so a second figure in the same
+  session inherits the first one's settings.
+- **The output is written in the current directory.** gnuplot writes the file name you give to
+  `set output` into `\includegraphics`, so compile from the directory that holds the `.tex`.
+- **No transparency.** `epslatex` has none; use patterned fills instead.
+- **Legend width.** gnuplot measures legend entries from the raw LaTeX string, so entries with
+  formulas can misalign their samples; `KEY_WIDTH` (negative to shrink) corrects it.
+- **A title needs room.** The default `MARGIN_T` (0.3 cm) leaves none; raise it when you use one.
+- **Nature and PNAS need `xelatex`/`lualatex`**; the Nature font size in `TERM_FONT` is 8 because
+  the LaTeX class has no 7 pt size (the text itself is 7 pt).
+
+## Layout
+
+```
+core/       fig_core.gpt (settings and terminal), style.gpt (set commands, PT/LBL/TTL), palette.gpt
+journals/   aps.gpt, nature.gpt, pnas.gpt, _template.gpt (start of a new journal)
+tests/      test figures, checks and the runner (run_tests.sh)
+tools/palette_check/   palette checker and generator of core/palette.gpt, with its tests
+```
+
+To add a journal, copy `journals/_template.gpt`, fill in the values from its artwork guide,
+and run `make test` (the runner picks up every file in `journals/` not starting with `_`).

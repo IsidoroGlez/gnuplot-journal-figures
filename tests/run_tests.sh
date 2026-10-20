@@ -34,8 +34,9 @@ for j in $journals; do
             if [ ! -f "$tn.meta" ]; then bad "$tn: gnuplot failed: $out"; continue; fi
             w=$(sed -n 's/^W=//p' "$tn.meta"); h=$(sed -n 's/^H=//p' "$tn.meta")
             engine=$(sed -n 's/^ENGINE=//p' "$tn.meta")
+            case $t in layout) expect="coordinate:2";; *) expect="";; esac
             if ! "$engine" -interaction=batchmode "$tn.tex" >/dev/null 2>&1; then bad "$tn: $engine failed (see build/$tn.log)"; continue; fi
-            if ! res=$("$root/tests/check_pdf.sh" "$tn.pdf" "$w" "$h"); then bad "${res#FAIL }"; continue; fi
+            if ! res=$("$root/tests/check_pdf.sh" "$tn.pdf" "$w" "$h" $expect); then bad "${res#FAIL }"; continue; fi
             ok "$tn ($engine, $w x $h cm)"
             if [ "$t" = fonts ]; then
                 tp=$(sed -n 's/^TEXT_PT=//p' "$tn.meta")

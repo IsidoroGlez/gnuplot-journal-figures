@@ -1,23 +1,48 @@
 ############################################################
-# fig_core.gpt - common base for journal-ready gnuplot figures
+# fig_core.gpt - common base for journal-ready gnuplot figures (epslatex, standalone PDF)
 #
-# Usage (from your own script):
-#   C = 1                       # number of columns (valid values come from the journal profile)
-#   R = 0.75                    # height / width
-#   JOURNAL = "nature"          # optional, loads journals/<JOURNAL>.gpt
-#   OUTNAME = "fig1"            # optional, opens <OUTNAME>.tex in the current directory
-#   TIC_LEN = 0.15              # optional: any variable below can be preset
-#   load "core/fig_core.gpt"
-#   plot ...                    # plain gnuplot from here on; set anything you like
-#   set output
+# USAGE (in your own gnuplot script, run from the directory where the figure should be written)
+#   FIG_ROOT = "/path/to/this/repo"   # optional, default "."; where core/ and journals/ live
+#   JOURNAL  = "nature"               # optional: loads journals/<JOURNAL>.gpt (aps, nature, pnas, ...)
+#   C        = 1                      # required: number of columns; allowed values come from the profile
+#   R        = 0.75                   # required: height / width
+#   OUTNAME  = "fig1"                 # optional: opens fig1.tex (in the current directory)
+#   load FIG_ROOT."/core/fig_core.gpt"
+#   set xlabel 'x'; set ylabel 'y'    # plain gnuplot from here on; every "set" is yours to change
+#   plot ...
+#   set output                        # then compile fig1.tex with the engine in TEX_ENGINE
 #
-# Precedence of every setting (highest first):
-#   1. variable set by the user BEFORE loading this file
-#   2. value given by the journal profile (journals/<JOURNAL>.gpt)
-#   3. default defined in this file
-# To change a variable AFTER loading, set it and re-run
-#   load FIG_ROOT."/core/style.gpt"
-# Lengths are in cm, font sizes in pt, line widths in gnuplot lw units.
+# PRECEDENCE of every setting (highest first)
+#   1. a variable set by you BEFORE loading this file (e.g. TIC_LEN = 0.2)
+#   2. the value given by the journal profile (journals/<JOURNAL>.gpt)
+#   3. the default defined below
+# To change a variable AFTER loading, set it and re-run   load FIG_ROOT."/core/style.gpt"
+# Variables stay defined after a load, so a second figure in the same session inherits them.
+# Use one gnuplot run per journal (several journals in one session would mix their settings).
+#
+# UNITS  lengths in cm, font sizes in pt, line widths in gnuplot "lw" units
+#        (in epslatex lw 1 = 0.25 pt; the effective width is lw * TERM_LW * 0.25 pt).
+#
+# VARIABLES (defaults below; journal profiles override some of them)
+#   geometry   WIDTH (cm, bypasses colwidth/C), MARGIN_L/R/B/T
+#   terminal   TERM_FONT, TERM_LW, TERM_HEADER (LaTeX preamble), TEX_ENGINE
+#   axes       BORDER, BORDER_LW, TIC_LEN, MTIC_RATIO, TIC_DIR, TIC_MIRROR, MINOR_TICS,
+#              TIC_FORMAT, TIC_OFFSET_X/Y, GRID
+#   text       TEXT_PT, LABEL_PT, TITLE_PT, XLABEL_OFFSET, YLABEL_OFFSET
+#   key        KEY_POS, KEY_BOX, KEY_SPACING, KEY_SAMPLEN, KEY_WIDTH
+#   data       LINE_LW, POINT_SIZE, PALETTE (0 normal, 1 gray, 2 protan, 3 deutan, 4 tritan)
+#
+# TEXT SIZES  tic labels and key entries are set at the profile's \normalsize (TEXT_PT points).
+#   Any other text can be set at an exact size in points:
+#       set label PT(6, 'Fig. 1a') at 1,2 center
+#       set xlabel LBL('x')          # LBL/TTL use LABEL_PT / TITLE_PT (0 = leave at TEXT_PT)
+#   Text wrapped in a size (PT, LBL, TTL) is centred on its anchor by gnuplot, not left-aligned,
+#   so give such labels the "center" keyword. Tic labels and key entries are not wrapped on
+#   purpose, because that breaks their alignment.
+#
+# FUNCTIONS defined by style.gpt: PT(size, text), LBL(text), TTL(text).
+# COLOURS  core/palette.gpt defines color_c1..color_c9 (colour-blind friendly); linetypes 1-8
+#   use them in the order black, blue, vermilion, green, reddish purple, sky blue, orange, wine.
 ############################################################
 reset
 set encoding utf8
@@ -45,7 +70,7 @@ if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage{amsmath}"   # LaTeX prea
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"    # informative: engine needed to compile the .tex
 
 # Margins (cm, distance from figure edge to the plotting box)
-if (!exists("MARGIN_L"))    MARGIN_L = 1.3
+if (!exists("MARGIN_L"))    MARGIN_L = 1.7
 if (!exists("MARGIN_R"))    MARGIN_R = 0.3
 if (!exists("MARGIN_B"))    MARGIN_B = 1.2
 if (!exists("MARGIN_T"))    MARGIN_T = 0.3
@@ -59,8 +84,8 @@ if (!exists("TIC_DIR"))     TIC_DIR    = "in"           # "in" or "out"
 if (!exists("TIC_MIRROR"))  TIC_MIRROR = 1              # 1: tics also on top/right axes
 if (!exists("MINOR_TICS"))  MINOR_TICS = 0              # 0: none; N>1: N sub-intervals per major tic
 if (!exists("TIC_FORMAT"))  TIC_FORMAT = "%g"
-if (!exists("TIC_OFFSET_X")) TIC_OFFSET_X = 0.0         # nudges of tic labels (cm)
-if (!exists("TIC_OFFSET_Y")) TIC_OFFSET_Y = 0.0
+if (!exists("TIC_OFFSET_X")) TIC_OFFSET_X = 0.0         # nudge of the x tic labels, in character widths (gnuplot units)
+if (!exists("TIC_OFFSET_Y")) TIC_OFFSET_Y = 0.0         # idem, vertical
 
 # Text. Tic labels and key entries are typeset at the profile's \normalsize, which has TEXT_PT
 # points (profiles define it; otherwise it is the size in TERM_FONT). Any other text can be set

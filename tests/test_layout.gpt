@@ -6,10 +6,11 @@ TESTNAME = "layout"
 if (!exists("R")) R = 0.7
 load (exists("FIG_ROOT") ? FIG_ROOT : "..")."/tests/common.gpt"
 
-set xrange [0:10]; set yrange [0:10]
-set xtics 0,2,10; set ytics 0,2,10
+# negative values with decimals give the widest tic labels ("-0.8"): the margins must hold them
+set xrange [-1:1]; set yrange [-1:1]
+set xtics -1,0.4,1; set ytics -1,0.4,1
 set xlabel 'x coordinate'
 set ylabel 'y coordinate'
-set label 1 'text: $\alpha,\ \beta,\ \Delta E,\ T_{\mathrm{c}}$' at 0.4,9.2 front
-plot for [i=1:8] (i/8.0)*x*(1+0.05*i) title sprintf('$y=%.2fx$', i/8.0) w lp
+set label 1 'text: $\alpha,\ \beta,\ \Delta E,\ T_{\mathrm{c}}$' at -0.9,0.85 front
+plot for [i=1:8] (i/8.0)*x*(1-0.05*i) title sprintf('$y=%.2fx$', i/8.0) w lp
 set output
