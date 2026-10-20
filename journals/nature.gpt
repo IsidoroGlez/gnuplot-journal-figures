@@ -11,9 +11,10 @@
 colwidth(c) = (c==1) ? 8.8 : (c==2) ? 18.0 : NaN
 COLS_HELP = "1 (88 mm) or 2 (180 mm)"
 
-# gnuplot places axis labels using this size, so it must match the final 7 pt text
-# (with 10 the y label falls outside the figure at the margins below)
-if (!exists("TERM_FONT"))   TERM_FONT   = "default,7"
+# gnuplot places axis labels using this size. The final text is 7 pt, but the LaTeX class
+# only has sizes 8, 9, 10, 11, 12... (7 gives "File size7.clo not found"); 8 is the closest.
+# With 10 the y label falls outside the figure at the margins below.
+if (!exists("TERM_FONT"))   TERM_FONT   = "default,8"
 if (!exists("TERM_LW"))     TERM_LW     = 1.0
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "xelatex"
 if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\

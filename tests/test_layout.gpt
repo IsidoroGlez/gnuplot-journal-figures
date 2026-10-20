@@ -1,0 +1,25 @@
+############################################################
+# Layout test figure: frame, tics, axis labels, key, palette, line widths and text.
+# Run from build/ with:  gnuplot -e "JOURNAL='nature'; C=1" ../tests/test_layout.gpt
+# Writes build/<JOURNAL>_<C>.tex plus <JOURNAL>_<C>.meta (width, height, TeX engine)
+# which tests/run_tests.sh reads to compile and check the PDF.
+############################################################
+if (!exists("FIG_ROOT")) FIG_ROOT = ".."
+if (!exists("R"))        R = 0.7
+OUTNAME = JOURNAL."_".sprintf("%g", C)
+if (JOURNAL eq "default") undefine JOURNAL    # "default" = no journal profile, core defaults only
+load FIG_ROOT."/core/fig_core.gpt"
+
+set print OUTNAME.".meta"
+print sprintf("W=%.4f", W)
+print sprintf("H=%.4f", H)
+print "ENGINE=".TEX_ENGINE
+set print
+
+set xrange [0:10]; set yrange [0:10]
+set xtics 0,2,10; set ytics 0,2,10
+set xlabel 'x coordinate'
+set ylabel 'y coordinate'
+set label 1 'text: $\alpha,\ \beta,\ \Delta E,\ T_{\mathrm{c}}$' at 0.4,9.2 front
+plot for [i=1:8] (i/8.0)*x*(1+0.05*i) title sprintf('$y=%.2fx$', i/8.0) w lp
+set output

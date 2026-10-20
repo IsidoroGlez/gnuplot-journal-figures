@@ -1,0 +1,11 @@
+# Regression test: \NatMathFive, \NatMathSix and \NatMathSeven must be 5, 6 and 7 pt.
+if (!exists("FIG_ROOT")) FIG_ROOT = ".."
+JOURNAL = "nature"; C = 1; R = 0.5; OUTNAME = "nature_math"
+load FIG_ROOT."/core/fig_core.gpt"
+unset tics; unset border; unset key
+set xrange [0:10]; set yrange [0:10]
+set label 1 '{\NatMathFive $\Delta E$ five}' at 1,8
+set label 2 '{\NatMathSix $\Delta E$ six}' at 1,6
+set label 3 '{\NatMathSeven $\Delta E$ seven}' at 1,4
+plot NaN notitle
+set output
