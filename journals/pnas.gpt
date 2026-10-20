@@ -1,0 +1,22 @@
+############################################################
+# PNAS
+# Values migrated from the former PNAS/PNAS_term.gpt.
+#   C=1   one column   8.7 cm
+#   C=1.5 1.5 columns 11.4 cm
+#   C=2   two columns 17.8 cm
+# Checked 2026-10-20 against PNAS "Digital art" guide (digitalart.pdf):
+#   widths 8.7 / 11.4 / 17.8 cm confirmed; max height 22.5 cm; text 6-8 pt minimum;
+#   lines >= 0.25 pt; standard fonts (Arial, Helvetica, Times, Symbol) with fonts embedded.
+# NOT yet aligned with the guide: the font below is Computer Modern (cmr,12), which is not
+# on PNAS's list of standard fonts. Kept from the original header; revisit in a later step.
+############################################################
+colwidth(c) = (c==1) ? 8.7 : (c==1.5) ? 11.4 : (c==2) ? 17.8 : NaN
+COLS_HELP = "1, 1.5 or 2"
+
+if (!exists("TERM_FONT"))   TERM_FONT   = "cmr,12"
+if (!exists("TERM_LW"))     TERM_LW     = 2
+if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage{amsmath}"
+if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"
+
+if (!exists("MARGIN_L"))    MARGIN_L = 1.6
+if (!exists("MARGIN_B"))    MARGIN_B = 1.2

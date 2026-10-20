@@ -1,0 +1,20 @@
+############################################################
+# American Physical Society (Physical Review journals)
+# Values migrated from the former APS/APS_term.gpt.
+# C=1 one column, C=2 two columns (width = C * 8.5 cm, as before).
+# UNVERIFIED: secondary sources (2026-10-20) give 8.6 cm (3 3/8 in) for one column and
+# 17.1-17.2 cm for two columns, min. lettering 2 mm on the printed page, lines >= 0.5 pt.
+# The 8.5 cm per column below comes from the original header and was left unchanged until
+# the official APS author instructions are checked.
+############################################################
+colwidth(c) = (c==1 || c==2) ? c*8.5 : NaN
+COLS_HELP = "1 or 2"
+
+if (!exists("TERM_FONT"))   TERM_FONT   = "cmr,12"
+if (!exists("TERM_LW"))     TERM_LW     = 2
+if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage{amsmath}"
+if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"
+
+# 12 pt text needs more room than the generic defaults
+if (!exists("MARGIN_L"))    MARGIN_L = 1.6
+if (!exists("MARGIN_B"))    MARGIN_B = 1.2

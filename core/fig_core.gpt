@@ -23,16 +23,20 @@ reset
 set encoding utf8
 
 if (!exists("FIG_ROOT")) FIG_ROOT = "."
-if (!exists("C")) { print "ERROR: set C (columns) before loading fig_core.gpt"; exit }
-if (!exists("R")) { print "ERROR: set R (height/width) before loading fig_core.gpt"; exit }
+if (!exists("C")) { print "ERROR: set C (columns) before loading fig_core.gpt"; exit gnuplot }
+if (!exists("R")) { print "ERROR: set R (height/width) before loading fig_core.gpt"; exit gnuplot }
 
 # --- 1. journal profile (only defines variables not already set by the user) ---
 if (exists("JOURNAL")) load FIG_ROOT."/journals/".JOURNAL.".gpt"
 
 # --- 2. defaults -------------------------------------------------------------
 # Page geometry: colwidth(c) returns the width in cm, or NaN if c is not allowed.
-if (!exists("colwidth"))    colwidth(c) = (c==1) ? 8.5 : (c==2) ? 17.5 : NaN
-if (!exists("COLS_HELP"))   COLS_HELP = "1 or 2"
+# (exists() does not work on functions, so COLS_HELP marks "the profile defined colwidth").
+# A user can bypass it by presetting WIDTH (cm).
+if (!exists("COLS_HELP")) {
+    COLS_HELP = "1 or 2"
+    colwidth(c) = (c==1) ? 8.5 : (c==2) ? 17.5 : NaN
+}
 
 # Terminal
 if (!exists("TERM_FONT"))   TERM_FONT   = "cmr,10"      # "family,size" understood by epslatex
@@ -62,7 +66,7 @@ if (!exists("TIC_OFFSET_Y")) TIC_OFFSET_Y = 0.0
 # resized by wrapping them: set xlabel LBL('x'), set title TTL('...'). Tic labels and key
 # entries are NOT wrapped on purpose: size commands break their alignment in epslatex.
 # To change their size, change \normalsize in the profile's TERM_HEADER.
-if (!exists("XLABEL_OFFSET")) XLABEL_OFFSET = 0.0       # nudge of axis labels (cm); the default position is gnuplot's
+if (!exists("XLABEL_OFFSET")) XLABEL_OFFSET = 0.0       # nudge of axis labels in character widths/heights (gnuplot units)
 if (!exists("YLABEL_OFFSET")) YLABEL_OFFSET = 0.0
 if (!exists("LABEL_SIZE"))  LABEL_SIZE = ""             # LaTeX size command for axis labels, e.g. "\\small"
 if (!exists("TITLE_SIZE"))  TITLE_SIZE = ""             # idem for the title, e.g. "\\large"
@@ -81,8 +85,8 @@ if (!exists("PALETTE"))     PALETTE  = 0                # 0 normal, 1 gray, 2 pr
 if (!exists("GRID"))        GRID     = 0
 
 # --- 3. geometry and terminal ----------------------------------------------
-W = colwidth(C)
-if (W != W) { print sprintf("ERROR: C=%g not allowed for this journal (use %s)", C, COLS_HELP); exit }
+W = exists("WIDTH") ? WIDTH : colwidth(C)
+if (W != W) { print sprintf("ERROR: C=%g not allowed for this journal (use %s)", C, COLS_HELP); exit gnuplot }
 H = R*W
 
 set term epslatex color size W cm, H cm font TERM_FONT lw TERM_LW standalone header TERM_HEADER

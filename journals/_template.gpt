@@ -1,0 +1,23 @@
+############################################################
+# Template for a new journal profile: copy to journals/<name>.gpt,
+# fill in the values from the journal's artwork guide, and use it with
+#   JOURNAL = "<name>"
+# Every line is optional; anything omitted falls back to core/fig_core.gpt.
+# Keep the "if (!exists(...))" guards so users can still override from their script.
+# Document the source (URL, date) of each value in docs/journals/<name>.md.
+############################################################
+
+# Width in cm for each allowed number of columns; NaN rejects other values.
+# These two lines are intentionally NOT guarded by exists() (it does not work on functions).
+colwidth(c) = (c==1) ? 8.5 : (c==2) ? 17.5 : NaN
+COLS_HELP = "1 or 2"
+
+# Terminal: base font "family,size", global line-width factor, LaTeX preamble, engine.
+if (!exists("TERM_FONT"))   TERM_FONT   = "cmr,10"
+if (!exists("TERM_LW"))     TERM_LW     = 1.0
+if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage{amsmath}"
+if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"   # or xelatex / lualatex when using fontspec
+
+# Geometry and style overrides (see the variable list in core/fig_core.gpt):
+# if (!exists("MARGIN_L"))  MARGIN_L = 1.3
+# if (!exists("TIC_LEN"))   TIC_LEN  = 0.15

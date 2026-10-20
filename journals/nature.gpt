@@ -1,0 +1,39 @@
+############################################################
+# Nature Portfolio - original research / review content
+# Values migrated from the former NATURE/NATURE_term.gpt.
+#   C=1 -> 88 mm,  C=2 -> 180 mm
+# Text is Helvetica at 7 pt (\normalsize); 5-7 pt macros are provided:
+#   \NatFive \NatSix \NatSeven            (text)
+#   \NatMathFive \NatMathSix \NatMathSeven (math)
+#   \NatSymbol{n}                          (Adobe Symbol glyph n)
+# Requires xelatex or lualatex (fontspec) and a "Helvetica" font; see docs/journals/nature.md.
+############################################################
+colwidth(c) = (c==1) ? 8.8 : (c==2) ? 18.0 : NaN
+COLS_HELP = "1 (88 mm) or 2 (180 mm)"
+
+# gnuplot places axis labels using this size, so it must match the final 7 pt text
+# (with 10 the y label falls outside the figure at the margins below)
+if (!exists("TERM_FONT"))   TERM_FONT   = "default,7"
+if (!exists("TERM_LW"))     TERM_LW     = 1.0
+if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "xelatex"
+if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\
+    \\setsansfont{Helvetica}[Scale=0.92]\n\
+    \\renewcommand{\\familydefault}{\\sfdefault}\n\
+    \\renewcommand{\\normalsize}{\\fontsize{7}{8}\\selectfont}\n\
+    \\usepackage{amsmath}\n\
+    \\usepackage[italic,symbolgreek,defaultmathsizes]{mathastext}\n\
+    \\DeclareFontFamily{U}{psy}{}\n\
+    \\DeclareFontShape{U}{psy}{m}{n}{<-> psyr}{}\n\
+    \\newcommand{\\NatFive}{\\fontsize{5}{6}\\selectfont\\sffamily}\n\
+    \\newcommand{\\NatSix}{\\fontsize{6}{7}\\selectfont\\sffamily}\n\
+    \\newcommand{\\NatSeven}{\\fontsize{7}{8}\\selectfont\\sffamily}\n\
+    \\newcommand{\\NatMathFive}{\\fontsize{5}{6}\\selectfont}\n\
+    \\newcommand{\\NatMathSix}{\\fontsize{7}{8}\\selectfont}\n\
+    \\newcommand{\\NatMathSeven}{\\fontsize{7}{8}\\selectfont}\n\
+    \\newcommand{\\NatSymbol}[1]{{\\usefont{U}{psy}{m}{n}\\symbol{#1}}}"
+
+# 7 pt text, thin frame: tighter geometry than the generic defaults
+if (!exists("MARGIN_L"))    MARGIN_L  = 1.0
+if (!exists("MARGIN_B"))    MARGIN_B  = 0.8
+if (!exists("BORDER_LW"))   BORDER_LW = 0.5
+if (!exists("TIC_LEN"))     TIC_LEN   = 0.1
