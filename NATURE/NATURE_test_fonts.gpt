@@ -1,0 +1,33 @@
+reset
+set encoding utf8
+
+# Test 1: typography and Greek glyphs at one-column final width.
+C = 1
+R = 0.78
+load "NATURE_term.gpt"
+set output "NATURE_test_fonts.tex"
+
+set xrange [0:10]
+set yrange [0:10]
+set lmargin screen 0.08
+set rmargin screen 0.98
+set bmargin screen 0.08
+set tmargin screen 0.96
+unset key
+unset border
+unset xtics
+unset ytics
+
+set label 1 '{\NatFive 5 pt: Helvetica sans serif}' left at 4,9.2 front
+set label 2 '{\NatSix 6 pt: Helvetica sans serif}' left at 4,8.2 front
+set label 3 '{\NatSeven 7 pt: Helvetica sans serif}' left at 4,7.2 front
+set label 4 '{\tiny tiny (5 pt in the 10 pt article class)}' left at 4,6.0 front
+set label 5 '{\scriptsize scriptsize (7 pt in the 10 pt article class)}' left at 4,5.0 front
+set label 6 '{\footnotesize footnotesize (8 pt; exceeds 7 pt)}' left at 4,4.0 front
+
+set label 7 '{\NatSix Math-mode Greek (via mathastext symbolgreek): $\alpha,\ \beta,\ \Delta,\ \xi,\ \omega$}' left at 4,2.7 front
+set label 8 '{\NatSix Symbol-font glyphs: \NatSymbol{97}, \NatSymbol{98}, \NatSymbol{68}, \NatSymbol{120}, \NatSymbol{119}}' left at 4,1.7 front
+set label 9 '{\NatSix Labels and subscripts: $C_{\text{R}}(r)$; $\Delta E$; $T_{\text{c}}$}' left at 4,0.7 front
+
+plot NaN notitle
+set output

@@ -1,0 +1,31 @@
+reset
+set encoding utf8
+
+# Test 2: compare final one-column and two-column dimensions.
+# Tick labels, key and titles take the 7 pt default set by NATURE_term.gpt (\normalsize);
+# do not wrap them in {\NatSix ...}: gnuplot then centres the text instead of aligning it.
+# Run once with C=1 and once with C=2 (edit C below); the PDF dimensions
+# are the intended final figure dimensions, not page dimensions.
+C = 2
+R = 0.62
+load "NATURE_term.gpt"
+set output "NATURE_test_sizes.tex"
+
+set xrange [0:10]
+set yrange [0:10]
+set lmargin screen 0.10
+set rmargin screen 0.97
+set bmargin screen 0.15
+set tmargin screen 0.90
+set border lw 0.5
+set xtics 0,2,10 scale 0.5
+set ytics 0,2,10 scale 0.5
+set xlabel 'x coordinate'
+set ylabel 'y coordinate'
+set key top left spacing 1.5
+set title 'Figure width = '.sprintf('%.1f',W).' cm; height = '.sprintf('%.1f',H).' cm'
+
+plot x**0.5 title '$y=x^{1/2}$' lw 1.0, \
+     x title '$y=x$' lw 1.0, \
+     sqrt(x)*1.2 title '$y=1.2x^{1/2}$' lw 1.0
+set output

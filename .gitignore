@@ -1,0 +1,23 @@
+# build output
+build/
+
+# LaTeX / gnuplot intermediates
+*.aux
+*.log
+*.out
+*.bak
+*-inc.eps
+*-inc-eps-converted-to.pdf
+*-eps-converted-to.pdf
+*_test*.tex
+!test-helvetica.tex
+
+# publisher guides (linked in docs, not redistributed)
+NATURE/NRJs-guide-to-preparing-final-artwork.pdf
+PNAS/digitalart.pdf
+
+# python / IDE
+__pycache__/
+*.pyc
+.idea/
+.vscode/

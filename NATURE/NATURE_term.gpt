@@ -1,0 +1,35 @@
+############################################################
+# Nature Portfolio - gnuplot epslatex
+# For Original research/review content: 88 mm or 180 mm width
+# Set C=1 or C=2 and R=height/width before loading this file.
+############################################################
+if (C == 1) {
+    W = 8.8
+} else { if (C == 2) {
+    W = 18.0
+} else {
+    print "ERROR: C must be 1 (88 mm) or 2 (180 mm) in NATURE_term.gpt"
+    exit
+}}
+H = R*W
+
+# epslatex: plot elements are EPS; text is composed by LaTeX.
+# Helvetica is selected as the default sans-serif family.
+# Explicit macros NatFive/NatSix/NatSeven set the actual LaTeX font size.
+set term epslatex color size W cm,H cm \
+    font "default,10" lw 1.0 standalone \
+    header "\\usepackage[no-math]{fontspec}\n\
+    \\setsansfont{Helvetica}[Scale=0.92]\n\
+    \\renewcommand{\\familydefault}{\\sfdefault}\n\
+    \\renewcommand{\\normalsize}{\\fontsize{7}{8}\\selectfont}\n\
+    \\usepackage{amsmath}\n\
+    \\usepackage[italic,symbolgreek,defaultmathsizes]{mathastext}\n\
+    \\DeclareFontFamily{U}{psy}{}\n\
+    \\DeclareFontShape{U}{psy}{m}{n}{<-> psyr}{}\n\
+    \\newcommand{\\NatFive}{\\fontsize{5}{6}\\selectfont\\sffamily}\n\
+    \\newcommand{\\NatSix}{\\fontsize{6}{7}\\selectfont\\sffamily}\n\
+    \\newcommand{\\NatSeven}{\\fontsize{7}{8}\\selectfont\\sffamily}\n\
+    \\newcommand{\\NatMathFive}{\\fontsize{5}{6}\\selectfont}\n\
+    \\newcommand{\\NatMathSix}{\\fontsize{7}{8}\\selectfont}\n\
+    \\newcommand{\\NatMathSeven}{\\fontsize{7}{8}\\selectfont}\n\
+    \\newcommand{\\NatSymbol}[1]{{\\usefont{U}{psy}{m}{n}\\symbol{#1}}}"
