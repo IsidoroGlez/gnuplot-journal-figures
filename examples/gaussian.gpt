@@ -1,0 +1,36 @@
+############################################################
+# Example 2: normal distributions, one column. Shows a pattern fill (epslatex has no
+# transparency, so overlapping areas are drawn with patterns, not with alpha).
+#   make examples JOURNAL=pnas
+############################################################
+if (!exists("FIG_ROOT")) FIG_ROOT = ".."
+if (!exists("C"))        C = 1
+if (!exists("R"))        R = 0.75
+OUTNAME = "gaussian"
+load FIG_ROOT."/core/fig_core.gpt"
+
+set xlabel 'Value'
+set ylabel 'Probability density'
+
+mu = 0
+pdf(x, s) = exp(-(x-mu)**2/(2*s**2)) / (s*sqrt(2*pi))
+
+set xrange [-5:5]
+set yrange [0:0.9]
+set xtics -4,2,4
+set ytics 0,0.2,0.8
+set samples 500
+set key top right
+
+# note on the hatched area (labels must be set before the plot command; keep it short: it
+# must fit inside the page also with the largest text size, APS 12 pt in 8.5 cm)
+set label PT(TEXT_PT-1, '68\,\% in $\pm\sigma$') at first 2.9, 0.5 center
+
+# area within one standard deviation of the sigma = 1 curve, drawn with a pattern
+inside(x) = (abs(x-mu) <= 1) ? pdf(x, 1) : 1/0
+
+plot inside(x)  with filledcurves y=0 fs pattern 4 lc rgb color_c1 notitle, \
+     pdf(x, 0.5) lt 2 title '$\sigma=0.5$', \
+     pdf(x, 1)   lt 1 title '$\sigma=1$', \
+     pdf(x, 2)   lt 3 dt 2 title '$\sigma=2$'
+set output

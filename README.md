@@ -55,6 +55,22 @@ The comments at the top of each file in `journals/` summarise the same.
 A column count a journal does not offer is refused: the script stops with an error and writes
 nothing. Use `WIDTH = <cm>` to set a width by hand.
 
+## Examples
+
+Three small figures built only from known functions, each a plain gnuplot script you can copy:
+
+| Script | Shows |
+|--------|-------|
+| [`examples/sine_cosine.gpt`](examples/sine_cosine.gpt) | one column; custom tic labels (`$\pi$`), curves that also differ in dash type so they survive grayscale |
+| [`examples/gaussian.gpt`](examples/gaussian.gpt)       | one column; normal distributions with a pattern-filled area (no transparency in `epslatex`) |
+| [`examples/two_panel.gpt`](examples/two_panel.gpt)     | two columns; two panels with `(a)` / `(b)` labels using `multiplot` and the journal's margins |
+
+```sh
+make examples JOURNAL=aps        # PDFs in build/examples/aps/   (aps | nature | pnas; omit for the generic defaults)
+```
+
+The same scripts work for every journal: only `JOURNAL` changes the width, fonts, margins and engine.
+
 ## What you can adjust
 
 Every setting is a variable. Set it **before** loading `core/fig_core.gpt` to override the
@@ -138,6 +154,7 @@ text sizes from 5 to 24 pt, Greek letters and formulas. The runner checks automa
 - `PT(n, ...)` really gives n points, and the unwrapped text equals `TEXT_PT`;
 - Nature's 5/6/7 pt macros come out as 5, 6 and 7 pt;
 - invalid column counts are refused without leaving files;
+- every example builds for every journal, fits in its page and carries its axis labels;
 - Nature and PNAS still build with `SANS_FONT = "Nimbus Sans"` when Helvetica is not available;
 - no absolute paths in the tracked files.
 
@@ -165,9 +182,15 @@ that every variant is derived correctly, that the default palette stays distingu
 core/       fig_core.gpt (settings and terminal), style.gpt (set commands, PT/LBL/TTL), palette.gpt
 journals/   aps.gpt, nature.gpt, pnas.gpt, _template.gpt (start of a new journal)
 tests/      test figures, checks and the runner (run_tests.sh)
+examples/   three example figures and build.sh
 docs/       per-journal notes (docs/journals/) and troubleshooting
 tools/palette_check/   palette checker and generator of core/palette.gpt, with its tests
 ```
 
 To add a journal, copy `journals/_template.gpt`, fill in the values from its artwork guide,
 and run `make test` (the runner picks up every file in `journals/` not starting with `_`).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The journals' artwork guides are linked from `docs/journals/`, not
+redistributed.

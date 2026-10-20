@@ -11,7 +11,8 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 build=$root/build
 mkdir -p "$build"
 cd "$build" || exit 1
-rm -f ./*
+# empty build/ by deleting files only (directories are reused: some synced folders refuse rmdir)
+find . -type f -delete
 
 journals=${*:-$(cd "$root/journals" && ls ./*.gpt | sed 's|^\./||; s|\.gpt$||' | grep -v '^_' | tr '\n' ' ')default}
 pass=0; fail=0
@@ -48,6 +49,25 @@ for j in $journals; do
                 fi
             fi
         done
+    done
+done
+
+# Examples: each one must build for each journal, fit in its page and carry its axis labels
+for j in $journals; do
+    jj=$j; [ "$j" = default ] && jj=""
+    if ! sh "$root/examples/build.sh" "$jj" "$build/examples/$j" >/dev/null 2>"examples_$j.err"; then
+        bad "examples for $j: $(tail -1 "examples_$j.err")"; continue
+    fi
+    for f in "$root"/examples/*.gpt; do
+        n=$(basename "$f" .gpt); pdf=$build/examples/$j/$n.pdf
+        case $n in
+            sine_cosine) want="Angle:1 Amplitude:1" ;;
+            gaussian)    want="Value:1 Probability:1" ;;
+            two_panel)   want="Angle:1 Value:1 (a):1 (b):1" ;;
+            *)           want="" ;;
+        esac
+        size=$(pdfinfo "$pdf" | awk '/^Page size:/ {printf "%.4f %.4f", $3*2.54/72, $5*2.54/72}')
+        if res=$("$root/tests/check_pdf.sh" "$pdf" $size $want); then ok "example $n for $j"; else bad "example $n for $j: ${res#FAIL }"; fi
     done
 done
 

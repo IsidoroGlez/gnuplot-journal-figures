@@ -1,0 +1,50 @@
+############################################################
+# Example 3: two panels side by side across two columns, with (a) and (b) labels.
+# gnuplot's multiplot is used and the margins of each panel are set in cm from the same
+# MARGIN_* variables the core uses, so the layout follows the journal's profile.
+#   make examples JOURNAL=aps
+############################################################
+if (!exists("FIG_ROOT")) FIG_ROOT = ".."
+if (!exists("C"))        C = 2
+if (!exists("R"))        R = 0.4
+OUTNAME = "two_panel"
+load FIG_ROOT."/core/fig_core.gpt"
+
+# --- geometry (cm): the gap between the panels is a left margin: the second panel needs room
+# for its tic labels and its y label ---
+gap = MARGIN_L
+pw  = (W - MARGIN_L - MARGIN_R - gap) / 2.0
+panel(i) = sprintf("set lmargin at screen %g; set rmargin at screen %g", \
+                   (MARGIN_L + (i-1)*(pw+gap))/W, (MARGIN_L + (i-1)*(pw+gap) + pw)/W)
+
+set samples 400
+set multiplot
+
+# (a) trigonometric functions
+eval panel(1)
+set xlabel 'Angle (rad)'
+set ylabel 'Amplitude (a.u.)'
+set xrange [0:2*pi]; set yrange [-1.1:1.7]    # free band above the curves for label and key
+set xtics ('0' 0, '$\pi$' pi, '$2\pi$' 2*pi)
+set ytics -1,0.5,1
+set key at graph 1, 0.99 horizontal samplen 1.5
+set label 1 PT(TEXT_PT+1, '\textbf{(a)}') at graph 0.06, 0.93 center front
+plot sin(x) lt 1 title '$\sin x$', cos(x) lt 2 dt 2 title '$\cos x$'
+
+# (b) normal distributions
+unset label 1
+eval panel(2)
+set xlabel 'Value'
+set ylabel 'Probability density'
+mu = 0
+pdf(x, s) = exp(-(x-mu)**2/(2*s**2)) / (s*sqrt(2*pi))
+set xrange [-5:5]; set yrange [0:0.9]
+set xtics -4,2,4
+set ytics 0,0.2,0.8
+set key top right vertical samplen 1.5
+set label 2 PT(TEXT_PT+1, '\textbf{(b)}') at graph 0.08, 0.92 center front
+plot pdf(x, 0.5) lt 2 title '$\sigma=0.5$', pdf(x, 1) lt 1 title '$\sigma=1$', \
+     pdf(x, 2) lt 3 dt 2 title '$\sigma=2$'
+
+unset multiplot
+set output

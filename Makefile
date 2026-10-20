@@ -1,4 +1,4 @@
-.PHONY: test test-fig test-palette palette clean
+.PHONY: test test-fig test-palette palette examples clean
 
 # all tests
 test: test-fig test-palette
@@ -17,3 +17,8 @@ palette:
 
 clean:
 	rm -rf build
+
+# build the examples for one journal:  make examples JOURNAL=aps   (PDFs in build/examples/<journal>/)
+JOURNAL ?= nature
+examples:
+	sh examples/build.sh $(JOURNAL) build/examples/$(JOURNAL)

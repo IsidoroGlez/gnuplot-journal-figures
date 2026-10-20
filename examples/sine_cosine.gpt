@@ -1,0 +1,31 @@
+############################################################
+# Example 1: sine and cosine, one column.
+#   gnuplot -e "JOURNAL='nature'" examples/sine_cosine.gpt   (run from a scratch directory,
+#   then compile sine_cosine.tex), or simply:   make examples JOURNAL=nature
+# JOURNAL may be aps, nature or pnas; leave it out for the generic defaults.
+############################################################
+if (!exists("FIG_ROOT")) FIG_ROOT = ".."
+if (!exists("C"))        C = 1
+if (!exists("R"))        R = 0.75
+OUTNAME = "sine_cosine"
+load FIG_ROOT."/core/fig_core.gpt"
+
+set xlabel 'Angle (rad)'
+set ylabel 'Amplitude (a.u.)'
+
+set xrange [0:2*pi]
+set yrange [-1.1:1.9]          # free band above the curves for the legend
+set xtics ('0' 0, '$\pi/2$' pi/2, '$\pi$' pi, '$3\pi/2$' 3*pi/2, '$2\pi$' 2*pi)
+set ytics -1,0.5,1
+set samples 400
+
+# A vertical legend aligns well; horizontal ones are measured from the raw LaTeX strings and
+# come out unevenly spaced (see docs/troubleshooting.md).
+set key top right
+
+# Colours alone may not survive grayscale print (APS requires that they do): the three curves
+# also differ in dash type.
+plot sin(x)        lt 1         title '$\sin x$', \
+     cos(x)        lt 2 dt 2    title '$\cos x$', \
+     sin(x)*cos(x) lt 3 dt 4    title '$\sin x\,\cos x$'
+set output
