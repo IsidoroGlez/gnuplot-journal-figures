@@ -2,13 +2,18 @@
 # American Physical Society (Physical Review journals)
 # Values migrated from the former APS/APS_term.gpt.
 # C=1 one column, C=2 two columns (width = C * 8.5 cm, as before).
-# UNVERIFIED: secondary sources (2026-10-20) give 8.6 cm (3 3/8 in) for one column and
-# 17.1-17.2 cm for two columns, min. lettering 2 mm on the printed page, lines >= 0.5 pt.
-# The 8.5 cm per column below comes from the original header and was left unchanged until
-# the official APS author instructions are checked.
-############################################################
-colwidth(c) = (c==1 || c==2) ? c*8.5 : NaN
-COLS_HELP = "1 or 2"
+# Sources (checked 2026-10-20):
+#   https://journals.aps.org/authors/style-basics
+#     - one column: 8.5 cm (3 3/8 in)   [official]
+#     - 1.5 or 2 columns are allowed but no width is given there; two columns use 17.15 cm
+#       (6.75 in), the value quoted by secondary sources (17.1-17.2 cm)
+#     - smallest capital letters/numerals >= 2 mm; data points >= 1 mm; curves >= 0.18 mm (0.5 pt)
+#   https://journals.aps.org/authors/guide-acceptable-color-online-figures-h24
+#     - figures must also work in grayscale print: check with PALETTE=1
+# In epslatex "lw 1" is 0.25 pt, so TERM_LW=2 gives the required 0.5 pt minimum.
+# 1.5 columns is not offered because its width is not published.
+colwidth(c) = (c==1) ? 8.5 : (c==2) ? 17.15 : NaN
+COLS_HELP = "1 (8.5 cm) or 2 (17.15 cm)"
 
 if (!exists("TERM_FONT"))   TERM_FONT   = "cmr,12"
 if (!exists("TERM_LW"))     TERM_LW     = 2

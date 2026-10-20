@@ -28,7 +28,7 @@ if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\
     \\newcommand{\\NatSix}{\\fontsize{6}{7}\\selectfont\\sffamily}\n\
     \\newcommand{\\NatSeven}{\\fontsize{7}{8}\\selectfont\\sffamily}\n\
     \\newcommand{\\NatMathFive}{\\fontsize{5}{6}\\selectfont}\n\
-    \\newcommand{\\NatMathSix}{\\fontsize{7}{8}\\selectfont}\n\
+    \\newcommand{\\NatMathSix}{\\fontsize{6}{7}\\selectfont}\n\
     \\newcommand{\\NatMathSeven}{\\fontsize{7}{8}\\selectfont}\n\
     \\newcommand{\\NatSymbol}[1]{{\\usefont{U}{psy}{m}{n}\\symbol{#1}}}"
 
