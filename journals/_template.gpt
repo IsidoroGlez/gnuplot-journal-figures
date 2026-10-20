@@ -17,6 +17,8 @@ if (!exists("TERM_FONT"))   TERM_FONT   = "cmr,10"
 if (!exists("TERM_LW"))     TERM_LW     = 1.0
 if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage{amsmath}"
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"   # or xelatex / lualatex when using fontspec
+# Size of \normalsize in points, if your TERM_HEADER redefines it (default: size in TERM_FONT):
+# if (!exists("TEXT_PT"))   TEXT_PT = 7
 
 # Geometry and style overrides (see the variable list in core/fig_core.gpt):
 # if (!exists("MARGIN_L"))  MARGIN_L = 1.3

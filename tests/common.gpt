@@ -1,0 +1,17 @@
+############################################################
+# Shared preamble of the test figures. Before loading it a test sets TESTNAME (and R);
+# the runner passes JOURNAL, C and FIG_ROOT. It opens <JOURNAL>_<C>_<TESTNAME>.tex through
+# core/fig_core.gpt and writes the matching .meta file (width, height, TeX engine).
+############################################################
+if (!exists("FIG_ROOT")) FIG_ROOT = ".."
+TESTJ   = JOURNAL
+OUTNAME = JOURNAL."_".sprintf("%g", C)."_".TESTNAME
+if (JOURNAL eq "default") undefine JOURNAL    # "default" = no journal profile, core defaults only
+load FIG_ROOT."/core/fig_core.gpt"
+
+set print OUTNAME.".meta"
+print sprintf("W=%.4f", W)
+print sprintf("H=%.4f", H)
+print "ENGINE=".TEX_ENGINE
+print sprintf("TEXT_PT=%g", TEXT_PT)
+set print

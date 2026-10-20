@@ -2,7 +2,8 @@
 # Nature Portfolio - original research / review content
 # Values migrated from the former NATURE/NATURE_term.gpt.
 #   C=1 -> 88 mm,  C=2 -> 180 mm
-# Text is Helvetica at 7 pt (\normalsize); 5-7 pt macros are provided:
+# Text is Helvetica at 7 pt (\normalsize). Any size: PT(6, 'text') (see core/style.gpt).
+# Nature-specific 5-7 pt macros are also provided:
 #   \NatFive \NatSix \NatSeven            (text)
 #   \NatMathFive \NatMathSix \NatMathSeven (math)
 #   \NatSymbol{n}                          (Adobe Symbol glyph n)
@@ -16,6 +17,7 @@ COLS_HELP = "1 (88 mm) or 2 (180 mm)"
 # With 10 the y label falls outside the figure at the margins below.
 if (!exists("TERM_FONT"))   TERM_FONT   = "default,8"
 if (!exists("TERM_LW"))     TERM_LW     = 1.0
+if (!exists("TEXT_PT"))     TEXT_PT     = 7          # what \normalsize is set to in the header below
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "xelatex"
 if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\
     \\setsansfont{Helvetica}[Scale=0.92]\n\

@@ -1,0 +1,46 @@
+############################################################
+# Text sizes and mathematics as typeset for the chosen journal.
+#  - PT(n, text) at ten sizes from 5 to 24 pt, each labelled "<n>pt" (tests/check_scale.sh
+#    checks that heights are proportional to n, i.e. that PT really gives n points);
+#  - the unwrapped text size (\normalsize, used by tic labels and key), labelled "normal",
+#    which must equal TEXT_PT points;
+#  - Greek letters, sub/superscripts and an integral in math mode;
+#  - for Nature: the \NatFive/\NatSix/\NatSeven text macros, the \NatMath* macros and
+#    the Symbol-font glyphs.
+# Moved and generalised from the former NATURE/NATURE_test_fonts.gpt and APS/test_aps.gpt.
+############################################################
+TESTNAME = "fonts"
+if (!exists("R")) R = 1.2
+load (exists("FIG_ROOT") ? FIG_ROOT : "..")."/tests/common.gpt"
+
+unset tics; unset border; unset key; unset xlabel; unset ylabel
+set lmargin at screen 0; set rmargin at screen 1; set bmargin at screen 0; set tmargin at screen 1
+set xrange [0:W]; set yrange [0:H]
+
+# Wrapped text is centred on its anchor by gnuplot (not left-aligned), so labels use 'center'.
+# --- PT sizes: five small ones on the left, five large ones on the right ---
+array SZ[10] = [5, 6, 7, 8, 9, 10, 12, 14, 18, 24]
+do for [i=1:5] {
+    set label i PT(SZ[i], sprintf('%gpt', SZ[i])) at W*0.25, H*(0.95-0.065*(i-1)) center
+}
+do for [i=6:10] {
+    set label i PT(SZ[i], sprintf('%gpt', SZ[i])) at W*0.75, H*(0.93-0.12*(i-6)) center
+}
+set label 11 'normal' at W*0.25, H*0.60 center
+
+# --- math ---
+set label 21 '$\alpha,\ \beta,\ \Delta,\ \xi,\ \omega$' at W*0.5, H*0.53 center
+set label 22 '$C_{\text{R}}(r)$; $\Delta E$; $T_{\text{c}}$; $x^{1/2}$; $\int_0^1 f\,\mathrm{d}x$' at W*0.5, H*0.47 center
+
+# --- Nature macros ---
+if (TESTJ eq "nature") {
+    set label 31 '{\NatFive five (5 pt)}'   at W*0.5, H*0.38 center
+    set label 32 '{\NatSix six (6 pt)}'     at W*0.5, H*0.32 center
+    set label 33 '{\NatSeven seven (7 pt)}' at W*0.5, H*0.26 center
+    set label 34 '{\NatMathFive $\Delta E$ mfive}'   at W*0.5, H*0.19 center
+    set label 35 '{\NatMathSix $\Delta E$ msix}'     at W*0.5, H*0.14 center
+    set label 36 '{\NatMathSeven $\Delta E$ mseven}' at W*0.5, H*0.09 center
+    set label 37 '{\NatSix Symbol glyphs: \NatSymbol{97}, \NatSymbol{98}, \NatSymbol{68}, \NatSymbol{120}, \NatSymbol{119}}' at W*0.5, H*0.03 center
+}
+plot NaN notitle
+set output

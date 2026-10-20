@@ -62,14 +62,18 @@ if (!exists("TIC_FORMAT"))  TIC_FORMAT = "%g"
 if (!exists("TIC_OFFSET_X")) TIC_OFFSET_X = 0.0         # nudges of tic labels (cm)
 if (!exists("TIC_OFFSET_Y")) TIC_OFFSET_Y = 0.0
 
-# Text. Everything is typeset at the profile's \normalsize. Axis labels and title can be
-# resized by wrapping them: set xlabel LBL('x'), set title TTL('...'). Tic labels and key
-# entries are NOT wrapped on purpose: size commands break their alignment in epslatex.
-# To change their size, change \normalsize in the profile's TERM_HEADER.
+# Text. Tic labels and key entries are typeset at the profile's \normalsize, which has TEXT_PT
+# points (profiles define it; otherwise it is the size in TERM_FONT). Any other text can be set
+# at an exact size with PT(size, 'text'), e.g.  set label PT(6, 'Fig. 1a') ...  (see style.gpt).
+# Axis labels and title can be resized for the whole figure with LABEL_PT / TITLE_PT (0 = leave at
+# TEXT_PT) when written as  set xlabel LBL('x'),  set title TTL('...').
+# Tic labels and key entries are NOT wrapped on purpose: size commands break their alignment in
+# epslatex. To change their size, change \normalsize in the profile's TERM_HEADER (and TEXT_PT).
+if (!exists("TEXT_PT"))     TEXT_PT = real(TERM_FONT[strstrt(TERM_FONT, ",")+1:])
+if (!exists("LABEL_PT"))    LABEL_PT = 0
+if (!exists("TITLE_PT"))    TITLE_PT = 0
 if (!exists("XLABEL_OFFSET")) XLABEL_OFFSET = 0.0       # nudge of axis labels in character widths/heights (gnuplot units)
 if (!exists("YLABEL_OFFSET")) YLABEL_OFFSET = 0.0
-if (!exists("LABEL_SIZE"))  LABEL_SIZE = ""             # LaTeX size command for axis labels, e.g. "\\small"
-if (!exists("TITLE_SIZE"))  TITLE_SIZE = ""             # idem for the title, e.g. "\\large"
 
 # Key (legend)
 if (!exists("KEY_POS"))     KEY_POS    = "top right"

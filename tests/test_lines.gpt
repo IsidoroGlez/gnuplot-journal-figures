@@ -1,0 +1,36 @@
+############################################################
+# Line widths and point types/sizes as they come out for the chosen journal.
+# Canvas = the whole figure, with coordinates in cm. In epslatex "lw 1" is 0.25 pt, and the
+# effective width is lw * TERM_LW * 0.25 pt; each line is labelled with that value.
+# Moved and generalised from the former APS/test_aps.gpt.
+############################################################
+TESTNAME = "lines"
+if (!exists("R")) R = 0.7
+load (exists("FIG_ROOT") ? FIG_ROOT : "..")."/tests/common.gpt"
+
+unset tics; unset border; unset key; unset xlabel; unset ylabel
+set lmargin at screen 0; set rmargin at screen 1; set bmargin at screen 0; set tmargin at screen 1
+set xrange [0:W]; set yrange [0:H]
+
+set label 1 sprintf('{\tiny %.2f cm $\times$ %.2f cm, terminal lw %g}', W, H, TERM_LW) at W*0.5, H*0.97 center
+
+# --- line widths ---
+array LWS[8] = [1, 2, 3, 4, 5, 6, 8, 10]
+do for [i=1:8] {
+    set arrow i nohead from W*(0.08+0.11*(i-1)), H*0.58 to W*(0.08+0.11*(i-1)), H*0.80 lw LWS[i] lc rgb color_c1
+    set label 10+i sprintf('{\tiny lw %g = %.2f pt}', LWS[i], LWS[i]*TERM_LW*0.25) at W*(0.08+0.11*(i-1)), H*0.83 left rotate by 45
+}
+
+# --- point types (size 1) and point sizes (pt 5) ---
+array PTS[5] = [7, 9, 11, 13, 15]
+array PSS[8] = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
+do for [i=1:5] {
+    set label 30+i sprintf('{\tiny pt %g}', PTS[i]) at W*(0.1+0.1*(i-1)), H*0.30 center
+}
+do for [i=1:8] {
+    set label 40+i sprintf('{\tiny ps %g}', PSS[i]) at W*(0.07+0.11*(i-1)), H*0.06 center
+}
+set samples 2     # "+" gives 2 samples; only the first is plotted
+plot for [i=1:5] '+' every ::0::0 using (W*(0.1+0.1*(i-1))):(H*0.40) with points pt PTS[i] ps 1 lc rgb color_c1 notitle, \
+     for [i=1:8] '+' every ::0::0 using (W*(0.07+0.11*(i-1))):(H*0.16) with points pt 5 ps PSS[i] lc rgb color_c1 notitle
+set output

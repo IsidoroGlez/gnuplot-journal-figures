@@ -1,6 +1,11 @@
 #!/bin/sh
-# Runs every journal profile for every allowed number of columns, compiles the figure
-# and checks the PDF. Also checks that invalid column counts are rejected.
+# Runs every journal profile (plus the core defaults, "default") for every allowed number of
+# columns, compiles the test figures and checks the PDFs.
+#   layout  frame, tics, labels, key, palette
+#   lines   line widths and point types/sizes
+#   fonts   PT(n, text) sizes (checked proportional to n), unwrapped text size = TEXT_PT,
+#           math and the Nature macros
+# It also checks that invalid column counts are rejected and that no absolute paths are tracked.
 # Usage: tests/run_tests.sh [journal ...]     (from anywhere; output goes to build/)
 root=$(cd "$(dirname "$0")/.." && pwd)
 build=$root/build
@@ -16,32 +21,36 @@ bad() { echo "FAIL $1"; fail=$((fail+1)); }
 for j in $journals; do
     for c in 1 1.5 2 3; do
         name=${j}_$c
+        # the layout test doubles as the "is this C allowed?" probe
         out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'" "$root/tests/test_layout.gpt" 2>&1)
         if echo "$out" | grep -q "^ERROR: C="; then
-            # rejected: it must not leave a figure behind
-            if [ -f "$name.tex" ]; then bad "$name: rejected but wrote $name.tex"; else ok "$name rejected (not a column count of $j)"; fi
+            if ls "${name}"_* >/dev/null 2>&1; then bad "$name: rejected but left files behind"; else ok "$name rejected (not a column count of $j)"; fi
             continue
         fi
         if [ "$c" = 3 ]; then bad "$name: C=3 should be rejected"; continue; fi
-        if [ ! -f "$name.meta" ]; then bad "$name: gnuplot failed: $out"; continue; fi
-        w=$(sed -n 's/^W=//p' "$name.meta"); h=$(sed -n 's/^H=//p' "$name.meta")
-        engine=$(sed -n 's/^ENGINE=//p' "$name.meta")
-        if ! "$engine" -interaction=batchmode "$name.tex" >/dev/null 2>&1; then bad "$name: $engine failed (see build/$name.log)"; continue; fi
-        if res=$("$root/tests/check_pdf.sh" "$name.pdf" "$w" "$h"); then ok "$name ($engine, ${w} x ${h} cm)"; else bad "${res#FAIL }"; fi
+        for t in layout lines fonts; do
+            tn=${name}_$t
+            [ "$t" = layout ] || out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'" "$root/tests/test_$t.gpt" 2>&1)
+            if [ ! -f "$tn.meta" ]; then bad "$tn: gnuplot failed: $out"; continue; fi
+            w=$(sed -n 's/^W=//p' "$tn.meta"); h=$(sed -n 's/^H=//p' "$tn.meta")
+            engine=$(sed -n 's/^ENGINE=//p' "$tn.meta")
+            if ! "$engine" -interaction=batchmode "$tn.tex" >/dev/null 2>&1; then bad "$tn: $engine failed (see build/$tn.log)"; continue; fi
+            if ! res=$("$root/tests/check_pdf.sh" "$tn.pdf" "$w" "$h"); then bad "${res#FAIL }"; continue; fi
+            ok "$tn ($engine, $w x $h cm)"
+            if [ "$t" = fonts ]; then
+                tp=$(sed -n 's/^TEXT_PT=//p' "$tn.meta")
+                sizes=$("$root/tests/check_scale.sh" "$tn.pdf" 0.15 5pt 6pt 7pt 8pt 9pt 10pt 12pt 14pt 18pt 24pt) && ok "$tn PT(n) gives n pt:$sizes" || bad "$tn: PT(n) sizes not proportional:$sizes"
+                sizes=$("$root/tests/check_order.sh" "$tn.pdf" "${tp}pt" = normal) && ok "$tn unwrapped text = TEXT_PT = $tp pt:$sizes" || bad "$tn: unwrapped text is not $tp pt:$sizes"
+                if [ "$j" = nature ]; then
+                    sizes=$("$root/tests/check_order.sh" "$tn.pdf" five six seven) && ok "$tn Nature text 5<6<7 pt:$sizes" || bad "$tn: Nature text sizes:$sizes"
+                    sizes=$("$root/tests/check_order.sh" "$tn.pdf" mfive msix mseven) && ok "$tn Nature math 5<6<7 pt:$sizes" || bad "$tn: Nature math sizes:$sizes"
+                fi
+            fi
+        done
     done
 done
 
-# Nature: \NatMathFive/Six/Seven must be three different sizes (5:6:7 pt)
-case " $journals " in *" nature "*)
-    gnuplot -e "FIG_ROOT='$root'" "$root/tests/test_nature_math.gpt" >/dev/null 2>&1
-    xelatex -interaction=batchmode nature_math.tex >/dev/null 2>&1
-    if sizes=$(pdftotext -bbox nature_math.pdf - 2>/dev/null | awk -F'"' '/>(five|six|seven)</ {printf "%.2f ", $8-$4}') && \
-       echo "$sizes" | awk '{ r1=$2/$1; r2=$3/$2; exit !(r1>1.1 && r1<1.3 && r2>1.1 && r2<1.25) }'; then
-        ok "nature math sizes 5/6/7 pt ($sizes)"
-    else bad "nature math sizes not 5/6/7 pt (heights: $sizes)"; fi ;;
-esac
-
-# no absolute or personal paths in tracked files (this script and the CI file excluded)
+# no absolute or personal paths in tracked files (this script excluded: it holds the pattern)
 if (cd "$root" && git grep -InE '(/mnt/[a-z]/|/home/[a-z]|[A-Za-z]:\\\\)' -- . ':!tests/run_tests.sh') >/dev/null 2>&1; then
     bad "absolute paths found in tracked files"
 else ok "no absolute paths in tracked files"; fi

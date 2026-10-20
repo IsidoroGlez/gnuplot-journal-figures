@@ -21,9 +21,12 @@ if (MINOR_TICS > 1) { set mxtics MINOR_TICS; set mytics MINOR_TICS } else { unse
 if (GRID) { set grid xtics ytics lw 0.5 dt 3 lc rgb "gray" } else { unset grid }
 
 # --- text ---
-# gnuplot cannot pass LaTeX size commands as a font, so they are put around the text by wrappers.
-LBL(s) = (LABEL_SIZE eq "") ? s : "{".LABEL_SIZE." ".s."}"
-TTL(s) = (TITLE_SIZE eq "") ? s : "{".TITLE_SIZE." ".s."}"
+# gnuplot cannot pass a size to epslatex text, so the size is put in the text itself.
+# PT(size, text) typesets text at exactly `size` pt with 1.2 line spacing, in any journal profile.
+# Wrapped text is centred on its anchor by gnuplot, not aligned, so use `center` in labels.
+PT(size, s) = sprintf('{\fontsize{%g}{%g}\selectfont %s}', size, 1.2*size, s)
+LBL(s) = (LABEL_PT > 0) ? PT(LABEL_PT, s) : s
+TTL(s) = (TITLE_PT > 0) ? PT(TITLE_PT, s) : s
 set xlabel offset 0, XLABEL_OFFSET
 set ylabel offset YLABEL_OFFSET, 0
 

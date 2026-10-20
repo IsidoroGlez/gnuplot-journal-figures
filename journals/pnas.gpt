@@ -16,6 +16,7 @@ COLS_HELP = "1, 1.5 or 2"
 # gnuplot places axis labels using this size, so it must match the final text size
 if (!exists("TERM_FONT"))   TERM_FONT   = "default,8"
 if (!exists("TERM_LW"))     TERM_LW     = 1.0
+if (!exists("TEXT_PT"))     TEXT_PT     = 8          # what \normalsize is set to in the header below
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "xelatex"
 if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\
     \\setsansfont{Helvetica}[Scale=0.92]\n\
