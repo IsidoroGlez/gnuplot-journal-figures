@@ -7,6 +7,8 @@
 #           math and the Nature macros
 # It also checks that invalid column counts are rejected and that no absolute paths are tracked.
 # Usage: tests/run_tests.sh [journal ...]     (from anywhere; output goes to build/)
+# Environment: TEST_SANS_FONT='Nimbus Sans'  forces SANS_FONT for Nature/PNAS in every build
+#              (default: core/font.gpt picks the first installed Helvetica clone)
 root=$(cd "$(dirname "$0")/.." && pwd)
 build=$root/build
 mkdir -p "$build"
@@ -16,6 +18,8 @@ find . -type f -delete
 
 journals=${*:-$(cd "$root/journals" && ls ./*.gpt | sed 's|^\./||; s|\.gpt$||' | grep -v '^_' | tr '\n' ' ')default}
 pass=0; fail=0
+sansopt=""; [ -n "$TEST_SANS_FONT" ] && sansopt="; SANS_FONT='$TEST_SANS_FONT'"
+export TEST_SANS_FONT
 ok()  { echo "ok   $1"; pass=$((pass+1)); }
 bad() { echo "FAIL $1"; fail=$((fail+1)); }
 
@@ -23,7 +27,7 @@ for j in $journals; do
     for c in 1 1.5 2 3; do
         name=${j}_$c
         # the layout test doubles as the "is this C allowed?" probe
-        out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'" "$root/tests/test_layout.gpt" 2>&1)
+        out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'$sansopt" "$root/tests/test_layout.gpt" 2>&1)
         if echo "$out" | grep -q "^ERROR: C="; then
             if ls "${name}"_* >/dev/null 2>&1; then bad "$name: rejected but left files behind"; else ok "$name rejected (not a column count of $j)"; fi
             continue
@@ -31,7 +35,7 @@ for j in $journals; do
         if [ "$c" = 3 ]; then bad "$name: C=3 should be rejected"; continue; fi
         for t in layout lines fonts; do
             tn=${name}_$t
-            [ "$t" = layout ] || out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'" "$root/tests/test_$t.gpt" 2>&1)
+            [ "$t" = layout ] || out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'$sansopt" "$root/tests/test_$t.gpt" 2>&1)
             if [ ! -f "$tn.meta" ]; then bad "$tn: gnuplot failed: $out"; continue; fi
             w=$(sed -n 's/^W=//p' "$tn.meta"); h=$(sed -n 's/^H=//p' "$tn.meta")
             engine=$(sed -n 's/^ENGINE=//p' "$tn.meta")

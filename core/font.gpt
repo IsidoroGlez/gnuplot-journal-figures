@@ -1,0 +1,12 @@
+############################################################
+# Sans font detection for the profiles that use fontspec (Nature, PNAS).
+# Loaded by those profiles; does nothing if SANS_FONT is already set.
+# Picks the first family that fontconfig lists, in this order:
+#   Helvetica, Nimbus Sans, TeX Gyre Heros, Arimo, Arial
+# (the journals ask for Helvetica or Arial; the others are metric-compatible clones).
+# If fc-list is missing or nothing matches, SANS_FONT = "Helvetica" (xelatex then reports
+# the missing font itself). Set SANS_FONT before loading fig_core.gpt to force a choice.
+############################################################
+if (!exists("SANS_FONT")) SANS_FONT = system("for f in Helvetica 'Nimbus Sans' 'TeX Gyre Heros' Arimo Arial; do fc-list : family 2>/dev/null | grep -qE \"(^|,)$f(,|$)\" && { echo \"$f\"; break; }; done")
+if (strlen(SANS_FONT) == 0) SANS_FONT = "Helvetica"
+if (SANS_FONT ne "Helvetica") print "fig_core: using SANS_FONT = '".SANS_FONT."'"

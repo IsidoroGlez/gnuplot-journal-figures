@@ -34,10 +34,11 @@ xelatex myfig.tex        # pdflatex for APS; see the table below
 
 - gnuplot with the `epslatex` terminal (developed and tested with gnuplot 6.0).
 - TeX Live (or similar) with `pdflatex`, `xelatex`, `amsmath`, `fontspec`, `mathastext`, `epstopdf`.
-- For Nature and PNAS: a font that `fontspec` calls **"Helvetica"** (both journals ask for Helvetica
-  or Arial). Without it `xelatex` stops with "The font "Helvetica" cannot be found". A clone works
-  if you name it: `SANS_FONT = "Nimbus Sans"` or `"TeX Gyre Heros"` (both tested) before loading
-  `core/fig_core.gpt`; see [troubleshooting](docs/troubleshooting.md).
+- For Nature and PNAS: a sans font that `fontspec` can find (both journals ask for Helvetica or
+  Arial). `core/font.gpt` picks the first installed of Helvetica, Nimbus Sans, TeX Gyre Heros, Arimo,
+  Arial; set `SANS_FONT = "..."` before loading `core/fig_core.gpt` to choose one. If none is
+  installed `xelatex` stops with "The font "Helvetica" cannot be found"; see
+  [troubleshooting](docs/troubleshooting.md).
 - For `make test`: `pdfinfo`, `pdftotext`, `pdffonts` (poppler-utils) and a POSIX shell.
 
 ## Journals

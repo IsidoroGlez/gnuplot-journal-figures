@@ -8,13 +8,20 @@ Nature and PNAS set their text in Helvetica through `fontspec`, so `xelatex` sto
 ! Package fontspec Error: The font "Helvetica" cannot be found.
 ```
 
-when no font with that name is installed. A fontconfig alias from Helvetica to a clone does **not**
+when no font with that name is installed. Since `core/font.gpt` was added this rarely happens: unless
+you set `SANS_FONT` yourself, the profile picks the first installed family of Helvetica, Nimbus Sans,
+TeX Gyre Heros, Arimo, Arial (exact names from `fc-list : family`) and prints
+`fig_core: using SANS_FONT = '...'` when it is not Helvetica. The error appears only when none of
+them is installed (or `fc-list` is missing, e.g. on Windows without fontconfig). A fontconfig alias from Helvetica to a clone does **not**
 help (tried with Nimbus Sans): `fontspec` needs a font that exists under the name it is given.
 Name the clone instead, before loading `core/fig_core.gpt`:
 
 ```gnuplot
 SANS_FONT = "Nimbus Sans"      # or "TeX Gyre Heros"; both tested. Other names fontspec can find should work too
 ```
+
+To force a font in the test suite and the examples, set `TEST_SANS_FONT='Nimbus Sans'` in the
+environment (`make test` and `examples/build.sh` pass it on as `SANS_FONT`).
 
 List what is installed with `fc-list : family | sort -u`. The figure then embeds the clone
 (e.g. `NimbusSans-Regular`, `TeXGyreHeros-Regular`); `make test` checks the Nimbus Sans case when it

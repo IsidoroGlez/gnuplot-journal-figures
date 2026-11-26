@@ -13,6 +13,8 @@ cd "$out" || exit 1
 
 jopt=""
 [ -n "$journal" ] && jopt="JOURNAL='$journal'; "
+# optional: force the sans font of Nature/PNAS (otherwise core/font.gpt picks one)
+[ -n "$TEST_SANS_FONT" ] && jopt="${jopt}SANS_FONT='$TEST_SANS_FONT'; "
 
 # which TeX engine does this journal need?
 engine=$(gnuplot -e "${jopt}C=1; R=1; FIG_ROOT='$root'; load FIG_ROOT.'/core/fig_core.gpt'; print TEX_ENGINE" 2>&1 \
