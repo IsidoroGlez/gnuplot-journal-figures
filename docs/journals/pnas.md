@@ -2,34 +2,29 @@
 
 `JOURNAL = "pnas"` — compile with `xelatex` (or `lualatex`).
 
-| `C`  | Width |
-|------|-------|
-| 1    | 8.7 cm |
-| 1.5  | 11.4 cm |
-| 2    | 17.8 cm |
+| `C` | Width   |
+| --- | ------- |
+| 1   | 8.7 cm  |
+| 1.5 | 11.4 cm |
+| 2   | 17.8 cm |
 
 Text is Helvetica 8 pt (`\normalsize` = `TEXT_PT` = 8), set up like the Nature profile
 (`fontspec`), `TERM_LW = 1` (so `lw 1` is 0.25 pt), left margin 1.4 cm, bottom margin 1.0 cm.
 
 ## What PNAS asks for
 
-From the [PNAS digital art guide](https://www.pnas.org/pb-assets/authors/digitalart-1675347574760.pdf)
-(also [submitting your manuscript](https://www.pnas.org/author-center/submitting-your-manuscript#article-types)),
-checked 2026-10-20 against the PDF:
+From the [PNAS digital art guide](https://www.pnas.org/pb-assets/authors/digitalart-1675347574760.pdf) (also [submitting your manuscript](https://www.pnas.org/author-center/submitting-your-manuscript#article-types)), checked 2026-10-20 against the PDF:
 
 - widths **8.7 cm** (1 column, 20.5 picas), **11.4 cm** (1.5 columns, 27 picas) and **17.8 cm**
   (2 columns, 42.125 picas); recommended maximum height **22.5 cm** (so keep `W * R <= 22.5`);
-- the same font in all figures, standard fonts (Arial, Helvetica, Times, Symbol, ...), **fonts
-  embedded in vector files**;
-- text at least **6-8 pt** (so that the file can be reduced if necessary), checked to be at least
-  6 pt after reduction;
+- the same font in all figures, standard fonts (Arial, Helvetica, Times, Symbol, ...), **fonts embedded in vector files**;
+- text at least **6-8 pt** (so that the file can be reduced if necessary), checked to be at least 6 pt after reduction;
 - graph lines at least **0.25 pt** wide;
-- RGB colours show online; there is a colour shift when converted to CMYK for print.
+- RGB colors show online; they shift when converted to CMYK for print.
 
 ## What the profile does
 
-- Helvetica at 8 pt, the upper end of the 6-8 pt range, so the text stays readable if PNAS reduces
-  the figure. `TERM_FONT` is `default,8` (gnuplot places labels from this size).
+- Helvetica at 8 pt, the upper end of the 6-8 pt range, so the text stays readable if PNAS reduces the figure. `TERM_FONT` is `default,8` (gnuplot places labels from this size).
 - `TERM_LW = 1` and `BORDER_LW = 1` give 0.25 pt, exactly the minimum: do not use a `lw` below 1.
 - Fonts are embedded (checked for every figure by `make test`).
 - A font that `fontspec` calls "Helvetica" is needed; see

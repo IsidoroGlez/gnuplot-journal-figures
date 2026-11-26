@@ -15,8 +15,7 @@ mutool -v                  # mupdf-tools: real text sizes and line widths in mak
 
 ## 2. Your first figure
 
-Make a directory for your figure and write `fig1.gp` there (the output files are written in the
-directory you run gnuplot from):
+Make a directory for your figure and write `fig1.gp` there (the output files are written in the directory you run gnuplot from):
 
 ```gnuplot
 FIG_ROOT = "/path/to/this/repo"      # absolute, or relative to where you run gnuplot
@@ -51,14 +50,12 @@ pdfinfo fig1.pdf | grep "Page size"   # in pt; 1 cm = 28.35 pt
 pdffonts fig1.pdf                      # every font must say "yes" under "emb"
 ```
 
-Nature and PNAS ask for Helvetica or Arial; `pdffonts` should list Helvetica (or the clone you
-were detected or chose with `SANS_FONT`) and, for Greek letters in Nature, StandardSymL.
+Nature and PNAS ask for Helvetica or Arial; `pdffonts` should list Helvetica (or the clone you were detected or chose with `SANS_FONT`) and, for Greek letters in Nature, StandardSymL.
 
 ## 4. Next
 
-- Copy an example from [`examples/`](../examples) and change the data: `make examples JOURNAL=aps`
-  builds all of them for one journal.
+- Copy an example from [`examples/`](../examples) and change the data: `make examples JOURNAL=aps` builds all of them for one journal.
 - [Reference](reference.md): every variable, function, macro and command, with defaults.
-- [Customizing](customizing.md): margins, tics, text sizes, colours, legend.
+- [Customizing](customizing.md): margins, tics, text sizes, colors, legend.
 - [Journals](journals/aps.md): what each profile does and what its guide says.
 - [Troubleshooting](troubleshooting.md): missing fonts, labels that fall off the page.
