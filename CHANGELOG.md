@@ -38,7 +38,8 @@ All notable changes. Dates are ISO (YYYY-MM-DD). Not yet tagged or published.
   than nominal (7 pt text came out at 6.4 pt, `PT(5,...)` below Nature's 5 pt minimum).
 - Nature: `\NatMathSix` is now 6/7 pt (it was 7/8, equal to `\NatMathSeven`); the terminal font size
   is 8 pt because the LaTeX class has no 7 pt.
-- APS: widths 8.5 cm and 17.15 cm (the two-column width is from secondary sources); 1.5 columns removed.
+- APS: widths are the one-column width (8.5 cm) times the number of columns: 1, 1.5 (12.75 cm) and 2
+  (17.0 cm); the guide gives no width for 1.5 and 2 columns.
 - PNAS: Helvetica 8 pt through `fontspec` (it was Computer Modern), compiled with xelatex.
 - Margins raised to hold tic and axis labels: left 1.7 / APS 2.0 / Nature 1.4 / PNAS 1.4 cm, bottom
   1.2 / APS 1.4 / Nature 1.0 / PNAS 1.0 cm.

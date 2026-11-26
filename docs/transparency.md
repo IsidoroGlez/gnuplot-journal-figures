@@ -49,8 +49,8 @@ What differs:
 - Only `epslatex` and `cairolatex` are supported by `TERM_TYPE`; any other value stops with an error.
 - With `epslatex`, `set style fill transparent solid 0.4` is only a lighter tint of the colour (checked
   on `examples/alpha.gpt`): later areas hide earlier ones instead of blending with them. Use
-  `TERM_TYPE = "cairolatex"` for real transparency, or patterns if the journal does not accept it.
+  `TERM_TYPE = "cairolatex"` for real transparency, or patterns if a requirement of the journal rules transparency out.
 
-Whether a journal accepts figures with transparency, or flattens them, is something to check in its
-guide. The Nature and PNAS guides (the PDFs) do not mention transparency at all, and the three
-APS pages read for this repository did not either.
+Journals generally accept transparency, but each has its own requirements for figures (file format,
+flattening, colour). Check the author instructions of the journal you submit to for any requirement
+that affects a transparent figure before you send it.

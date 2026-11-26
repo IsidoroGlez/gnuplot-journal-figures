@@ -46,7 +46,7 @@ xelatex myfig.tex        # pdflatex for APS; see the table below
 
 | `JOURNAL`  | `C` and width                          | Text                         | Engine   | Source of the numbers |
 |------------|----------------------------------------|------------------------------|----------|-----------------------|
-| `aps`      | 1 = 8.5 cm, 2 = 17.15 cm               | Computer Modern, 12 pt       | pdflatex | One column: [APS style basics](https://journals.aps.org/authors/style-basics) (8.5 cm). Two columns: not published there; 17.15 cm (6.75 in) is taken from secondary sources. |
+| `aps`      | 1 = 8.5, 1.5 = 12.75, 2 = 17.0 cm      | Computer Modern, 12 pt       | pdflatex | One column: [APS style basics](https://journals.aps.org/authors/style-basics) (8.5 cm). 1.5 and 2 columns: no width is published there, so one column times the factor is used. |
 | `nature`   | 1 = 8.8 cm, 2 = 18.0 cm                | Helvetica 7 pt               | xelatex  | Nature Portfolio artwork guide (88 / 180 mm, text 5-7 pt). |
 | `pnas`     | 1 = 8.7, 1.5 = 11.4, 2 = 17.8 cm       | Helvetica 8 pt               | xelatex  | PNAS digital art guide (widths, text 6-8 pt, lines >= 0.25 pt). |
 | (none)     | 1 = 8.5 cm, 2 = 17.5 cm                | Computer Modern, 10 pt       | pdflatex | Generic defaults, not tied to a journal. |

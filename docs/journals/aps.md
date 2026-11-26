@@ -5,7 +5,8 @@
 | `C` | Width |
 |-----|-------|
 | 1   | 8.5 cm |
-| 2   | 17.15 cm |
+| 1.5 | 12.75 cm |
+| 2   | 17.0 cm |
 
 Text is Computer Modern 12 pt (`\normalsize` = `TEXT_PT` = 12), `TERM_LW = 2` (so `lw 1` is 0.5 pt),
 left margin 2.0 cm, bottom margin 1.4 cm.
@@ -17,8 +18,9 @@ Checked 2026-10-20.
 - [Style basics](https://journals.aps.org/authors/style-basics)
   - One column: **8.5 cm (3 3/8 in)**.
   - 1.5 or 2 columns are allowed "for more detailed figures", but no width is given there.
-    The profile uses **17.15 cm (6.75 in)** for two columns, a value taken from secondary sources
-    (17.1-17.2 cm), *not* from an APS page. `C = 1.5` is refused because its width is not published.
+    The profile uses the one-column width times the number of columns: **12.75 cm** for 1.5 and
+    **17.0 cm** for 2. Those two widths are a convention of this repository, *not* published by
+    APS; use `WIDTH = <cm>` for another value.
   - "Size to the width of a single manuscript column (8.5 cm or 3 3/8 in) or 1.5 or 2 columns for more
     detailed figures. Ensure that content and details are readable at this size." (Readability is
     not something the tests can check; they check the minimum sizes below.)

@@ -6,8 +6,9 @@
 gnuplot --version          # developed and tested with 6.0
 pdflatex --version         # APS and the generic defaults
 xelatex --version          # Nature and PNAS
-fc-match Helvetica         # Nature and PNAS: should print a Helvetica font; if not, see troubleshooting
+fc-list : family | grep -iE "helvetica|nimbus sans|heros|arimo|arial"   # Nature and PNAS: at least one (auto-detected)
 pdfinfo -v; pdftotext -v   # poppler-utils, used by make test
+mutool -v                  # mupdf-tools: real text sizes and line widths in make test
 ```
 
 `make test` runs the whole test suite; it is the quickest way to know the installation works.
@@ -51,7 +52,7 @@ pdffonts fig1.pdf                      # every font must say "yes" under "emb"
 ```
 
 Nature and PNAS ask for Helvetica or Arial; `pdffonts` should list Helvetica (or the clone you
-chose with `SANS_FONT`) and, for Greek letters in Nature, StandardSymL.
+were detected or chose with `SANS_FONT`) and, for Greek letters in Nature, StandardSymL.
 
 ## 4. Next
 

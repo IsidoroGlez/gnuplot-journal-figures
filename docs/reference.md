@@ -251,7 +251,7 @@ margins, `TIC_LEN`, `BORDER_LW`, `SANS_FONT` and the publisher minima in
 
 | `JOURNAL` | `C` (width) | Text | Engine |
 |-----------|-------------|------|--------|
-| `aps` | 1 (8.5 cm), 2 (17.15 cm) | Computer Modern 12 pt | pdflatex |
+| `aps` | 1 (8.5 cm), 1.5 (12.75 cm), 2 (17.0 cm) | Computer Modern 12 pt | pdflatex |
 | `nature` | 1 (8.8 cm), 2 (18.0 cm) | Helvetica 7 pt | xelatex |
 | `pnas` | 1 (8.7), 1.5 (11.4), 2 (17.8 cm) | Helvetica 8 pt | xelatex |
 | none | 1 (8.5 cm), 2 (17.5 cm) | Computer Modern 10 pt | pdflatex |

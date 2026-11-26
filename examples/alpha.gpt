@@ -4,7 +4,7 @@
 # as for any other figure. Writes alpha.tex and alpha-inc.pdf; compile alpha.tex from this
 # directory with the engine of the journal.
 #   make examples JOURNAL=pnas
-# Whether a journal accepts transparent figures is something to check in its guide.
+# Check the journal's own requirements for figures before submitting a transparent one.
 ############################################################
 if (!exists("FIG_ROOT")) FIG_ROOT = ".."
 if (!exists("C"))        C = 1
