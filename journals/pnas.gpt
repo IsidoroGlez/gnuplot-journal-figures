@@ -22,8 +22,12 @@ if (!exists("TEXT_PT"))     TEXT_PT     = 8          # what \normalsize is set t
 # TeX Gyre Heros, Arimo, Arial.
 load FIG_ROOT."/core/font.gpt"
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "xelatex"
+# Publisher minima, checked by tests/run_tests.sh against the real sizes in the PDF
+# (font size in pt; line width in pt). PNAS: text 6-8 pt, lines >= 0.25 pt.
+if (!exists("MIN_TEXT_PT")) MIN_TEXT_PT = 6
+if (!exists("MIN_LW_PT"))   MIN_LW_PT   = 0.25
 if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\
-    \\setsansfont{".SANS_FONT."}[Scale=0.92]\n\
+    \\setsansfont{".SANS_FONT."}\n\
     \\renewcommand{\\familydefault}{\\sfdefault}\n\
     \\renewcommand{\\normalsize}{\\fontsize{8}{9}\\selectfont}\n\
     \\usepackage{amsmath}\n\

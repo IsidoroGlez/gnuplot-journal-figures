@@ -19,6 +19,11 @@ if (!exists("TERM_FONT"))   TERM_FONT   = "cmr,12"
 if (!exists("TERM_LW"))     TERM_LW     = 2
 if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage{amsmath}"
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"
+# Publisher minima, checked by tests/run_tests.sh against the real sizes in the PDF
+# (font size in pt; line width in pt). APS asks for capitals/numerals >= 2 mm: the cap height of
+# Computer Modern is 0.683 em, so the font size must be >= 2 mm / 0.683 = 8.30 pt. Curves >= 0.5 pt.
+if (!exists("MIN_TEXT_PT")) MIN_TEXT_PT = 8.3
+if (!exists("MIN_LW_PT"))   MIN_LW_PT   = 0.5
 
 # 12 pt text needs more room than the generic defaults
 if (!exists("MARGIN_L"))    MARGIN_L = 2.0

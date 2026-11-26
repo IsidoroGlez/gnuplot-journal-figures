@@ -14,4 +14,9 @@ print sprintf("W=%.4f", W)
 print sprintf("H=%.4f", H)
 print "ENGINE=".TEX_ENGINE
 print sprintf("TEXT_PT=%g", TEXT_PT)
+print sprintf("LABEL_PT=%g", LABEL_PT)
+print sprintf("TITLE_PT=%g", TITLE_PT)
+print sprintf("TERM_LW=%g", TERM_LW)
+if (exists("MIN_TEXT_PT")) print sprintf("MIN_TEXT_PT=%g", MIN_TEXT_PT)
+if (exists("MIN_LW_PT"))   print sprintf("MIN_LW_PT=%g", MIN_LW_PT)
 set print

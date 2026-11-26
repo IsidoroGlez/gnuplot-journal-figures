@@ -20,6 +20,12 @@ if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"   # or xelatex / lualatex w
 # Size of \normalsize in points, if your TERM_HEADER redefines it (default: size in TERM_FONT):
 # if (!exists("TEXT_PT"))   TEXT_PT = 7
 
+# The journal's minima, if its guide gives them: font size in pt (for a minimum given as a capital
+# height, divide by the font's cap-height ratio) and line width in pt (lw 1 = 0.25 pt * TERM_LW).
+# tests/run_tests.sh checks the real sizes in the PDF against them.
+# if (!exists("MIN_TEXT_PT")) MIN_TEXT_PT = 5
+# if (!exists("MIN_LW_PT"))   MIN_LW_PT   = 0.25
+
 # Margins (cm, from the figure edge to the frame) must hold the tic labels and the axis labels at
 # YOUR text size, or labels fall outside the page (make test fails on that). Smallest values
 # measured with these profiles (left / bottom), to which a margin of 0.1 cm was added:

@@ -39,7 +39,8 @@ xelatex myfig.tex        # pdflatex for APS; see the table below
   Arial; set `SANS_FONT = "..."` before loading `core/fig_core.gpt` to choose one. If none is
   installed `xelatex` stops with "The font "Helvetica" cannot be found"; see
   [troubleshooting](docs/troubleshooting.md).
-- For `make test`: `pdfinfo`, `pdftotext`, `pdffonts` (poppler-utils) and a POSIX shell.
+- For `make test`: `pdfinfo`, `pdftotext`, `pdffonts` (poppler-utils), `mutool` (mupdf-tools, for the
+  real text sizes and line widths; those checks are skipped without it), `python3` and a POSIX shell.
 
 ## Journals
 
@@ -159,7 +160,12 @@ text sizes from 5 to 24 pt, Greek letters and formulas. The runner checks automa
 - page size equals the nominal size (0.1 mm);
 - all fonts embedded, no Type 3 fonts;
 - no text outside the page, and both axis labels present;
-- `PT(n, ...)` really gives n points, and the unwrapped text equals `TEXT_PT`;
+- `PT(n, ...)` really gives n points, and the unwrapped text equals `TEXT_PT`, both measured as the
+  real font size in the PDF (within 2%; 5% with Computer Modern, which has only fixed design
+  sizes: `PT(14, ...)` comes out at 14.4 pt);
+- the publisher's minimum is met by the real sizes in the PDF: font size of all text >= `MIN_TEXT_PT`
+  (APS 8.3 pt = 2 mm capitals in Computer Modern, Nature 5 pt, PNAS 6 pt) and width of every line >=
+  `MIN_LW_PT` (APS 0.5 pt, PNAS 0.25 pt; Nature gives none). Sub/superscripts are reported, not checked;
 - Nature's 5/6/7 pt macros come out as 5, 6 and 7 pt;
 - invalid column counts are refused without leaving files;
 - every example builds for every journal, fits in its page and carries its axis labels;
