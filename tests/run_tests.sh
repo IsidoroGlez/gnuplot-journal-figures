@@ -3,6 +3,7 @@
 # columns, compiles the test figures and checks the PDFs.
 #   layout  frame, tics, labels, key, palette
 #   lines   line widths and point types/sizes
+#   panels  core/layout.gpt: two stacked panels (PANEL, PH, XLABEL, YLABEL), labels inside the page
 #   fonts   PT(n, text) sizes (checked proportional to n), unwrapped text size = TEXT_PT,
 #           math and the Nature macros
 # Real sizes are read from the PDF (tests/pdf_limits.py, needs mutool): the font size of every text
@@ -47,13 +48,13 @@ for tt in epslatex cairolatex; do
             continue
         fi
         if [ "$c" = 3 ]; then bad "$name: C=3 should be rejected"; continue; fi
-        for t in layout lines fonts; do
+        for t in layout lines fonts panels; do
             tn=${name}_$t$tsuf
             [ "$t" = layout ] || out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'$sansopt$topt" "$root/tests/test_$t.gpt" 2>&1)
             if [ ! -f "$tn.meta" ]; then bad "$tn: gnuplot failed: $out"; continue; fi
             w=$(sed -n 's/^W=//p' "$tn.meta"); h=$(sed -n 's/^H=//p' "$tn.meta")
             engine=$(sed -n 's/^ENGINE=//p' "$tn.meta")
-            case $t in layout) expect="coordinate:2";; *) expect="";; esac
+            case $t in layout) expect="coordinate:2";; panels) expect="Top:1 Bottom’s:1 Time:1";; *) expect="";; esac
             if ! "$engine" -interaction=batchmode "$tn.tex" >/dev/null 2>&1; then bad "$tn: $engine failed (see build/$tn.log)"; continue; fi
             if ! res=$("$root/tests/check_pdf.sh" "$tn.pdf" "$w" "$h" $expect); then bad "${res#FAIL }"; continue; fi
             ok "$tn ($engine, $w x $h cm)"
@@ -151,10 +152,11 @@ if [ "$have_mutool" = 1 ]; then
     fi
 fi
 
-# no absolute or personal paths in tracked files (this script excluded: it holds the pattern)
-if (cd "$root" && git grep -InE '(/mnt/[a-z]/|/home/[a-z]|[A-Za-z]:\\\\)' -- . ':!tests/run_tests.sh') >/dev/null 2>&1; then
-    bad "absolute paths found in tracked files"
-else ok "no absolute paths in tracked files"; fi
+# no absolute or personal paths, home directories, other projects or private e-mail in tracked files
+# or in files that are not ignored (this script excluded: it holds the patterns)
+if (cd "$root" && git grep -InE --untracked '(/mnt/[a-z]/|/home/[a-z]|[A-Za-z]:\\\\|Dropbox|\$HOME|EALCD|\bPARI\b|\bFIGS\b|isiglezadalid)' -- . ':!tests/run_tests.sh') >/dev/null 2>&1; then
+    bad "absolute paths or personal references found in the repository files"
+else ok "no absolute paths or personal references in the repository files"; fi
 
 echo "$pass passed, $fail failed"
 [ "$fail" = 0 ]

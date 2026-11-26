@@ -1,0 +1,23 @@
+############################################################
+# core/layout.gpt: two stacked panels made with PANEL, PH and the label commands. Labels must come
+# out once each, inside the page; the x label sits below the lower panel. Text with an apostrophe
+# checks that the label macros escape it.
+############################################################
+TESTNAME = "panels"
+if (!exists("R")) R = 1.1
+load (exists("FIG_ROOT") ? FIG_ROOT : "..")."/tests/common.gpt"
+load FIG_ROOT."/core/layout.gpt"
+
+ML = MARGIN_L                       # room for the tic labels at this journal's text size
+h = PH(2, GAP)
+set multiplot
+set xrange [0:1]; set yrange [-1:1]
+eval PANEL(ML, MR, MB + h + GAP, MT)
+eval YLABEL('Top')
+plot sin(2*pi*x) notitle
+eval PANEL(ML, MR, MB, MT + h + GAP)
+eval YLABEL("Bottom's")
+eval XLABEL('Time')
+plot cos(2*pi*x) notitle
+unset multiplot
+set output

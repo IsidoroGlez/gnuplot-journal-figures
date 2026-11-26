@@ -10,8 +10,10 @@ case where a figure comes out wrong.
 make test       # builds and checks every journal x column count, the examples and the palette tool
 ```
 
-It needs gnuplot, pdflatex, xelatex and poppler-utils (`pdfinfo`, `pdftotext`, `pdffonts`) for the
-figures, and python3 with numpy for the palette tool. It takes a few minutes. Do not send a change
+It needs gnuplot, pdflatex, xelatex, poppler-utils (`pdfinfo`, `pdftotext`, `pdffonts`) and mupdf-tools
+(`mutool`, for the real sizes and line widths) for the figures, and python3 with numpy for the palette
+tool. It takes about ten minutes. Without Helvetica set `TEST_SANS_FONT="Nimbus Sans"` (see
+[troubleshooting](docs/troubleshooting.md)). Do not send a change
 that makes it fail.
 
 ## A new journal
@@ -28,15 +30,17 @@ comes from and what you could not verify.
 - **Keep the precedence**: a variable set by the user beats the profile, which beats the core
   default. That is why every profile line is `if (!exists("X")) X = ...`. The two exceptions,
   `colwidth()` and `COLS_HELP`, are explained in the template.
-- **No absolute paths** in tracked files (the test suite checks): use `FIG_ROOT`.
+- **No absolute paths or personal references** in the repository files (the test suite checks): use `FIG_ROOT`.
 - **Do not put a size or width check only in a comment.** If you add a rule a journal imposes (a
-  minimum line width, a minimum text size), add a check to `tests/` or say that it is not checked.
+  minimum line width, a minimum text size), declare it as `MIN_TEXT_PT` / `MIN_LW_PT` in the profile
+  (the runner then checks the real sizes in the PDF) or say that it is not checked.
 - **Write down what you did not test.** The docs are only useful if "tested" means tested.
 
 ## Tests
 
 `tests/run_tests.sh` is the runner; `check_pdf.sh`, `check_order.sh` and `check_scale.sh` are its
-checks; `test_layout.gpt`, `test_lines.gpt` and `test_fonts.gpt` are the figures. If you add a
+checks; `pdf_limits.py` measures real font sizes and line widths; `test_layout.gpt`, `test_lines.gpt`,
+`test_fonts.gpt` and `test_panels.gpt` are the figures. If you add a
 figure, make sure its check can fail: break the thing it guards and see it fail. Several of this
 suite's checks had silently passed on everything (or never run) before that was done.
 

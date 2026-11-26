@@ -20,3 +20,6 @@ __pycache__/
 # publisher artwork guides are linked in docs/journals/, not redistributed
 *guide*.pdf
 digitalart*.pdf
+
+# personal working notes
+RESUME.md

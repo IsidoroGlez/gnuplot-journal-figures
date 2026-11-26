@@ -2,7 +2,7 @@
 
 All notable changes. Dates are ISO (YYYY-MM-DD). Not yet tagged or published.
 
-## [Unreleased] - 2026-10-20
+## [Unreleased] - 2026-11-26
 
 ### Added
 - Tests of the publishers' minimum text size and line width, measured in the PDF with `mutool`
@@ -23,7 +23,7 @@ All notable changes. Dates are ISO (YYYY-MM-DD). Not yet tagged or published.
 - `tools/palette_check/`: command-line palette checker (CIE76 and CIEDE2000, JSON, PNG, `--check`)
   and generator of the `.gpt`, with `unittest` tests.
 - `examples/`: sine/cosine, normal distributions (pattern fill) and a two-panel figure; `make examples`.
-- Test suite (`make test`): every journal x column count, line widths and point types, text
+- Test suite (`make test`; also with `cairolatex`, and for `core/layout.gpt` with two stacked panels): every journal x column count, line widths and point types, text
   sizes and formulas, the examples, the `SANS_FONT` fallback, and PDF checks (size, embedded fonts,
   text inside the page, axis labels present).
 - `docs/reference.md`: every variable, function, macro and command.
