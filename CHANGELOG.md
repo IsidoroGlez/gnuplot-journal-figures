@@ -31,6 +31,9 @@ All notable changes. Dates are ISO (YYYY-MM-DD). Not yet tagged or published.
   journal, transparency, troubleshooting. MIT licence.
 
 ### Changed
+- APS: data points are at least 1 mm (`POINT_SIZE = 1`; the open symbols of line types 7 and 8 are
+  1.5 times larger, `OPEN_POINT_RATIO`); `MIN_TEXT_PT` is 8.8 pt because numerals, not capitals, are the
+  lower letters in Computer Modern. New test of the marker size (`MIN_POINT_MM`).
 - Nature and PNAS: removed `Scale=0.92` from `\setsansfont`; it made the real font size 8% smaller
   than nominal (7 pt text came out at 6.4 pt, `PT(5,...)` below Nature's 5 pt minimum).
 - Nature: `\NatMathSix` is now 6/7 pt (it was 7/8, equal to `\NatMathSeven`); the terminal font size

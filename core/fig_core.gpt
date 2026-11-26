@@ -31,7 +31,7 @@
 #              TIC_FORMAT, TIC_OFFSET_X/Y, GRID
 #   text       TEXT_PT, LABEL_PT, TITLE_PT, XLABEL_OFFSET, YLABEL_OFFSET
 #   key        KEY_POS, KEY_BOX, KEY_SPACING, KEY_SAMPLEN, KEY_WIDTH
-#   data       LINE_LW, POINT_SIZE, PALETTE (0 normal, 1 gray, 2 protan, 3 deutan, 4 tritan)
+#   data       LINE_LW, POINT_SIZE, OPEN_POINT_RATIO, PALETTE (0 normal, 1 gray, 2 protan, 3 deutan, 4 tritan)
 #
 # TEXT SIZES  tic labels and key entries are set at the profile's \normalsize (TEXT_PT points).
 #   Any other text can be set at an exact size in points:
@@ -112,6 +112,7 @@ if (!exists("KEY_WIDTH"))   KEY_WIDTH   = 0              # gnuplot sizes the key
 # Data styles
 if (!exists("LINE_LW"))     LINE_LW  = 1.0              # default line width for data
 if (!exists("POINT_SIZE"))  POINT_SIZE = 0.6
+if (!exists("OPEN_POINT_RATIO")) OPEN_POINT_RATIO = 1.0   # point size of the open symbols (line types 7, 8) relative to POINT_SIZE
 if (!exists("PALETTE"))     PALETTE  = 0                # 0 normal, 1 gray, 2 protan, 3 deutan, 4 tritan
 if (!exists("GRID"))        GRID     = 0
 

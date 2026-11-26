@@ -133,7 +133,8 @@ To change their size change `\normalsize` in `TERM_HEADER` (and `TEXT_PT`).
 | Variable | Default | Meaning |
 |----------|---------|---------|
 | `LINE_LW` | `1` | Line width of the eight line types (see below). |
-| `POINT_SIZE` | `0.6` | Point size (`ps`) of the line types. |
+| `POINT_SIZE` | `0.6` (APS `1`) | Point size (`ps`) of the line types; `ps 1` is 3.2 pt across. |
+| `OPEN_POINT_RATIO` | `1.0` (APS `1.5`) | Point size of the open symbols (line types 7 and 8) relative to `POINT_SIZE`. |
 | `PALETTE` | `0` | `0` normal, `1` grayscale, `2` protanopia, `3` deuteranopia, `4` tritanopia. |
 
 ## 4. Text functions and macros
@@ -179,7 +180,8 @@ Modern the size snaps to the nearest design size (`PT(14, ...)` comes out at 14.
 | 7 | orange | `color_c2` | 4 |
 | 8 | wine | `color_c5` | 6 |
 
-Point size is `POINT_SIZE`. To keep a figure readable in grayscale, also vary the dash type
+Point types 4 and 6 (line types 7 and 8) are open symbols; their size is `POINT_SIZE * OPEN_POINT_RATIO`; the others use `POINT_SIZE`.
+To keep a figure readable in grayscale, also vary the dash type
 (`dt 2`) as `examples/sine_cosine.gpt` does.
 
 `core/palette.gpt` (generated, see the README) defines `color_c1` ... `color_c9` as integers usable
@@ -265,8 +267,9 @@ margins, `TIC_LEN`, `BORDER_LW`, `SANS_FONT` and the publisher minima in
 
 | Variable | Meaning |
 |----------|---------|
-| `MIN_TEXT_PT` | Publisher's minimum font size in pt (APS 8.3, i.e. 2 mm capitals in Computer Modern; Nature 5; PNAS 6). |
+| `MIN_TEXT_PT` | Publisher's minimum font size in pt (APS 8.8, i.e. 2 mm numerals in Computer Modern; Nature 5; PNAS 6). |
 | `MIN_LW_PT` | Publisher's minimum line width in pt (APS 0.5, PNAS 0.25; Nature gives none). |
+| `MIN_POINT_MM` | Publisher's minimum data-point size in mm (APS 1; the others give none). |
 | `TEST_SANS_FONT` (environment) | Forces `SANS_FONT` for Nature and PNAS in `make test` and `examples/build.sh`. |
 
 They do not change the figure. `make test` measures the real sizes in each PDF and compares them

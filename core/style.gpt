@@ -42,6 +42,6 @@ set linetype 3 lc rgb color_c7 lw LINE_LW pt 5  ps POINT_SIZE
 set linetype 4 lc rgb color_c4 lw LINE_LW pt 11 ps POINT_SIZE
 set linetype 5 lc rgb color_c8 lw LINE_LW pt 13 ps POINT_SIZE
 set linetype 6 lc rgb color_c3 lw LINE_LW pt 15 ps POINT_SIZE
-set linetype 7 lc rgb color_c2 lw LINE_LW pt 4  ps POINT_SIZE
-set linetype 8 lc rgb color_c5 lw LINE_LW pt 6  ps POINT_SIZE
+set linetype 7 lc rgb color_c2 lw LINE_LW pt 4  ps POINT_SIZE*OPEN_POINT_RATIO   # open square
+set linetype 8 lc rgb color_c5 lw LINE_LW pt 6  ps POINT_SIZE*OPEN_POINT_RATIO   # open circle
 set linetype cycle 8

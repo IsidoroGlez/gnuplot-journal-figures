@@ -96,7 +96,7 @@ The full reference, with defaults and what each journal changes, is in
 | Frame, tics | `BORDER`, `BORDER_LW`, `TIC_LEN` (cm), `MTIC_RATIO`, `TIC_DIR`, `TIC_MIRROR`, `MINOR_TICS`, `TIC_FORMAT`, `TIC_OFFSET_X/Y`, `GRID` |
 | Text       | `TEXT_PT`, `LABEL_PT`, `TITLE_PT`, `XLABEL_OFFSET`, `YLABEL_OFFSET` |
 | Legend     | `KEY_POS`, `KEY_BOX`, `KEY_SPACING`, `KEY_SAMPLEN`, `KEY_WIDTH` |
-| Data       | `LINE_LW`, `POINT_SIZE`, `PALETTE` |
+| Data       | `LINE_LW`, `POINT_SIZE`, `OPEN_POINT_RATIO`, `PALETTE` |
 | Terminal   | `TERM_TYPE` (`epslatex` or `cairolatex`), `TERM_FONT`, `TERM_LW`, `TERM_HEADER`, `TEX_ENGINE`, `SANS_FONT` (Nature, PNAS) |
 
 Precedence: your variable, then the journal profile, then the core default.
@@ -176,8 +176,9 @@ text sizes from 5 to 24 pt, Greek letters and formulas. The runner checks automa
   real font size in the PDF (within 2%; 5% with Computer Modern, which has only fixed design
   sizes: `PT(14, ...)` comes out at 14.4 pt);
 - the publisher's minimum is met by the real sizes in the PDF: font size of all text >= `MIN_TEXT_PT`
-  (APS 8.3 pt = 2 mm capitals in Computer Modern, Nature 5 pt, PNAS 6 pt) and width of every line >=
-  `MIN_LW_PT` (APS 0.5 pt, PNAS 0.25 pt; Nature gives none). Sub/superscripts are reported, not checked;
+  (APS 8.8 pt = 2 mm numerals in Computer Modern, Nature 5 pt, PNAS 6 pt) and width of every line >=
+  `MIN_LW_PT` (APS 0.5 pt, PNAS 0.25 pt; Nature gives none), and every data marker >= `MIN_POINT_MM`
+  (APS 1 mm). Sub/superscripts are reported, not checked;
 - Nature's 5/6/7 pt macros come out as 5, 6 and 7 pt;
 - invalid column counts are refused without leaving files;
 - every example builds for every journal, fits in its page and carries its axis labels;

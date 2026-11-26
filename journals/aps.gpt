@@ -20,10 +20,18 @@ if (!exists("TERM_LW"))     TERM_LW     = 2
 if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage{amsmath}"
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"
 # Publisher minima, checked by tests/run_tests.sh against the real sizes in the PDF
-# (font size in pt; line width in pt). APS asks for capitals/numerals >= 2 mm: the cap height of
-# Computer Modern is 0.683 em, so the font size must be >= 2 mm / 0.683 = 8.30 pt. Curves >= 0.5 pt.
-if (!exists("MIN_TEXT_PT")) MIN_TEXT_PT = 8.3
+# (font size in pt; line width in pt; point diameter in mm). APS asks for capitals AND numerals
+# >= 2 mm tall; in Computer Modern the numerals are the lower ones (0.644 em; capitals 0.683 em,
+# both measured with TeX), so the font size must be >= 2 mm / 0.644 = 8.80 pt. Curves >= 0.5 pt,
+# data points >= 1 mm across.
+if (!exists("MIN_TEXT_PT")) MIN_TEXT_PT = 8.8
 if (!exists("MIN_LW_PT"))   MIN_LW_PT   = 0.5
+if (!exists("MIN_POINT_MM")) MIN_POINT_MM = 1.0
+# gnuplot point size 1 is 3.2 pt across in epslatex: 0.6 (the core default) gives 0.67 mm, so use 1
+# (1.1 mm). APS also says to avoid small open symbols: line types 7 and 8 are open, so they are
+# drawn larger (OPEN_POINT_RATIO).
+if (!exists("POINT_SIZE"))  POINT_SIZE  = 1.0
+if (!exists("OPEN_POINT_RATIO")) OPEN_POINT_RATIO = 1.5
 
 # 12 pt text needs more room than the generic defaults
 if (!exists("MARGIN_L"))    MARGIN_L = 2.0

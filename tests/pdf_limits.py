@@ -2,11 +2,13 @@
 """Measure the real font sizes and stroke widths in a PDF (needs mutool) and compare them
 with a publisher's minimum.
 
-Usage: python3 -I tests/pdf_limits.py FILE.pdf [--min-text PT] [--min-lw PT] [--word W ...]
+Usage: python3 -I tests/pdf_limits.py FILE.pdf [--min-text PT] [--min-lw PT] [--min-point-mm MM] [--word W ...]
 
   --min-text PT   every piece of text must have a font size >= PT points (sub/superscripts,
                   recognised as short runs well below the main size, are reported but not checked)
   --min-lw PT     every stroked line must be >= PT points wide
+  --min-point-mm MM  every data marker must be >= MM millimetres across (markers are the small closed
+                  paths, between 0.5 and 8 pt wide and high; the larger side of the box is used)
   --word W        print the font size of the text run that is exactly W (e.g. 5pt); repeatable
 
 Prints one summary line "text min=<pt> lw min=<pt>" (and "W=<pt>" for each --word) and exits 1
@@ -44,17 +46,37 @@ def stroke_widths(pdf):
     return out
 
 
+def marker_sizes(pdf):
+    """Larger side (pt) of the bounding box of every marker-sized path (data points): the marker's size
+    across (for a triangle its base, not its height)."""
+    out = []
+    for m in re.finditer(r'<(?:fill_path|stroke_path)\b[^>]*transform="([^"]+)">(.*?)</(?:fill_path|stroke_path)>',
+                         run("mutool", "trace", pdf), re.S):
+        a, b, c, d = (float(v) for v in m.group(1).split()[:4])
+        xs = [float(v) for v in re.findall(r'\bx\d?="([-0-9.eE]+)"', m.group(2))]
+        ys = [float(v) for v in re.findall(r'\by\d?="([-0-9.eE]+)"', m.group(2))]
+        if len(xs) < 3 or len(xs) != len(ys):
+            continue
+        w = (max(xs) - min(xs)) * math.hypot(a, b)
+        h = (max(ys) - min(ys)) * math.hypot(c, d)
+        if 0.5 <= w <= 8 and 0.5 <= h <= 8:
+            out.append(max(w, h))
+    return out
+
+
 def main(argv):
     if not argv:
         print(__doc__)
         return 2
-    pdf, min_text, min_lw, words = argv[0], None, None, []
+    pdf, min_text, min_lw, min_pt, words = argv[0], None, None, None, []
     i = 1
     while i < len(argv):
         if argv[i] == "--min-text":
             min_text = float(argv[i + 1]); i += 2
         elif argv[i] == "--min-lw":
             min_lw = float(argv[i + 1]); i += 2
+        elif argv[i] == "--min-point-mm":
+            min_pt = float(argv[i + 1]); i += 2
         elif argv[i] == "--word":
             words.append(argv[i + 1]); i += 2
         else:
@@ -73,6 +95,15 @@ def main(argv):
     print("text min=%.2f pt (%d runs; scripts min=%.2f)  lw min=%.3f pt (%d strokes)"
           % (smin, len(runs), min((s for _, s in scripts), default=float("nan")), wmin, len(widths)))
     status = 0
+    if min_pt is not None:
+        marks = marker_sizes(pdf)
+        if not marks:
+            print("FAIL: no data markers found to measure"); status = 1
+        else:
+            dmin = min(marks) * 25.4 / 72
+            print("points min=%.2f mm (%d markers)" % (dmin, len(marks)))
+            if dmin < min_pt - 0.005:
+                print("FAIL: data points %.2f mm across, below %.2f mm" % (dmin, min_pt)); status = 1
     for w in words:
         sizes = [s for t, s in allruns if t == w]
         if not sizes:

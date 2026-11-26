@@ -25,6 +25,7 @@ if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"   # or xelatex / lualatex w
 # tests/run_tests.sh checks the real sizes in the PDF against them.
 # if (!exists("MIN_TEXT_PT")) MIN_TEXT_PT = 5
 # if (!exists("MIN_LW_PT"))   MIN_LW_PT   = 0.25
+# if (!exists("MIN_POINT_MM")) MIN_POINT_MM = 1.0   # diameter of data points, mm (measured on the markers of the layout test)
 
 # Margins (cm, from the figure edge to the frame) must hold the tic labels and the axis labels at
 # YOUR text size, or labels fall outside the page (make test fails on that). Smallest values
