@@ -1,0 +1,47 @@
+##############################################################
+# layout.gpt - one margin/label layout for every figure (lengths in cm; W and H must exist)
+# Load it after core/fig_core.gpt:   load FIG_ROOT."/core/layout.gpt"
+# It replaces gnuplot's own xlabel/ylabel placement with labels at a fixed distance from the figure
+# edge, centred on the panel, so panels with different tic labels still have aligned labels.
+#
+#   eval PANEL(l, r, b, t)           margins of the next plot: distance from the left, right,
+#                                    bottom and top edge of the figure (also remembers b, see XLABEL)
+#   eval YLABEL('txt')  eval Y2LABEL('txt')   y labels centred on the panel (graph 0.5), at a
+#                                    fixed distance from the left / right edge of the figure
+#   eval XLABEL('txt')               x label centred on the panel, a fixed distance below ITS
+#                                    bottom axis (so stacked panels do not overlap)
+#   eval NOLABELS                    remove the three labels (panel without them)
+#   PH(n, gap)                       height of one of n stacked panels separated by gap:
+#                                    (H - MB - MT - (n-1)*gap) / n
+# Defaults (set a variable before the load to override): ML left margin, MR right, MB bottom, MT
+# top, GAP between stacked panels with their own x label, YL_X / Y2L_X centre of the y labels from
+# the left / right edge, XL_D of the x label below its panel. PANEL takes its margins as arguments:
+# ML, MR, MB, MT are only values for you to pass to it (PH uses MB and MT). ML depends on the
+# width of the y tick labels: set it per figure (about 0.85 for one digit, 0.95 for "0.5",
+# 1.1 for "0.05", 1.15 for "10^{-1}"). These are unrelated to MARGIN_L/R/B/T of fig_core.gpt, which
+# only matter while PANEL has not been called.
+# The labels are fixed at label numbers 901-903: defining them again moves them to the next panel.
+# Apostrophes in the text are allowed: eval YLABEL("Student's t").
+# Loading this file unsets the ordinary xlabel, ylabel and y2label.
+##############################################################
+if (!exists("ML"))    ML    = 1
+if (!exists("MR"))    MR    = 0.15
+if (!exists("MB"))    MB    = 0.68
+if (!exists("MT"))    MT    = 0.18
+if (!exists("GAP"))   GAP   = 0.8
+if (!exists("YL_X"))  YL_X  = 0.3
+if (!exists("Y2L_X")) Y2L_X = 0.3
+if (!exists("XL_D"))  XL_D  = 0.47
+
+if (!exists("PB"))    PB    = MB      # bottom margin of the current panel (set by PANEL)
+
+QQ(s) = (strstrt(s, "'") == 0) ? s : s[1:strstrt(s, "'")-1]."''".QQ(s[strstrt(s, "'")+1:])   # ' -> '' (gnuplot's escape inside '...')
+PANEL(l,r,b,t) = sprintf("PB=%g; set lmargin at screen %g; set rmargin at screen %g; set bmargin at screen %g; set tmargin at screen %g", b, l/W, 1-r/W, b/H, 1-t/H)
+PH(n,gap) = (H-MB-MT-(n-1)*gap)/n
+YLABEL(s)  = sprintf("set label 901 '%s' at screen %g, graph 0.5 center rotate by 90 front", QQ(s), YL_X/W)
+Y2LABEL(s) = sprintf("set label 903 '%s' at screen %g, graph 0.5 center rotate by 90 front", QQ(s), 1-Y2L_X/W)
+XLABEL(s)  = sprintf("set label 902 '%s' at graph 0.5, screen %g center front", QQ(s), (PB-XL_D)/H)
+NOLABELS = "unset label 901; unset label 902; unset label 903"
+unset xlabel
+unset ylabel
+unset y2label

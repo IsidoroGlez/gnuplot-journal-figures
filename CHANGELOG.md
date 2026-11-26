@@ -5,6 +5,14 @@ All notable changes. Dates are ISO (YYYY-MM-DD). Not yet tagged or published.
 ## [Unreleased] - 2026-10-20
 
 ### Added
+- Tests of the publishers' minimum text size and line width, measured in the PDF with `mutool`
+  (`tests/pdf_limits.py`); profiles declare `MIN_TEXT_PT` and `MIN_LW_PT`.
+- `TERM_TYPE = "cairolatex"`: real transparency (`examples/alpha.gpt`, `docs/transparency.md`); every test also
+  runs with it.
+- `core/font.gpt`: Nature and PNAS pick the first installed of Helvetica, Nimbus Sans, TeX Gyre Heros,
+  Arimo, Arial; `TEST_SANS_FONT` forces a font in the tests and examples.
+- `core/layout.gpt`: margins in cm and axis labels centred on the panel at a fixed distance from the
+  figure edge (`PANEL`, `XLABEL`, `YLABEL`, `Y2LABEL`, `NOLABELS`, `PH`).
 - `core/fig_core.gpt` and `core/style.gpt`: one base for margins, frame, tics, text, legend and
   line styles, with the precedence *user variable > journal profile > default*; `PT(size, text)`,
   `LBL()` and `TTL()` for text at an exact size in points in every journal.
@@ -18,10 +26,13 @@ All notable changes. Dates are ISO (YYYY-MM-DD). Not yet tagged or published.
 - Test suite (`make test`): every journal x column count, line widths and point types, text
   sizes and formulas, the examples, the `SANS_FONT` fallback, and PDF checks (size, embedded fonts,
   text inside the page, axis labels present).
+- `docs/reference.md`: every variable, function, macro and command.
 - Documentation: README, per-journal notes (`docs/journals/`), getting started, customizing, adding a
   journal, transparency, troubleshooting. MIT licence.
 
 ### Changed
+- Nature and PNAS: removed `Scale=0.92` from `\setsansfont`; it made the real font size 8% smaller
+  than nominal (7 pt text came out at 6.4 pt, `PT(5,...)` below Nature's 5 pt minimum).
 - Nature: `\NatMathSix` is now 6/7 pt (it was 7/8, equal to `\NatMathSeven`); the terminal font size
   is 8 pt because the LaTeX class has no 7 pt.
 - APS: widths 8.5 cm and 17.15 cm (the two-column width is from secondary sources); 1.5 columns removed.

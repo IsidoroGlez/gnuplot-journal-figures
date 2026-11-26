@@ -1,7 +1,7 @@
 # Customizing
 
-Every setting is a variable (full list with defaults at the top of
-[`core/fig_core.gpt`](../core/fig_core.gpt)). Precedence: **your variable**, then the journal
+Every setting is a variable (full list with defaults and per-journal values in the
+[reference](reference.md), and at the top of [`core/fig_core.gpt`](../core/fig_core.gpt)). Precedence: **your variable**, then the journal
 profile, then the core default. Lengths are in cm, font sizes in pt.
 
 ## Before or after loading

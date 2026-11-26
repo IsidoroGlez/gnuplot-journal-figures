@@ -57,6 +57,7 @@ chose with `SANS_FONT`) and, for Greek letters in Nature, StandardSymL.
 
 - Copy an example from [`examples/`](../examples) and change the data: `make examples JOURNAL=aps`
   builds all of them for one journal.
+- [Reference](reference.md): every variable, function, macro and command, with defaults.
 - [Customizing](customizing.md): margins, tics, text sizes, colours, legend.
 - [Journals](journals/aps.md): what each profile does and what its guide says.
 - [Troubleshooting](troubleshooting.md): missing fonts, labels that fall off the page.

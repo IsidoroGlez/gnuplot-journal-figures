@@ -59,7 +59,8 @@ nothing. Use `WIDTH = <cm>` to set a width by hand.
 
 ## Documentation
 
-[Getting started](docs/getting-started.md) · [Customizing](docs/customizing.md) ·
+[Getting started](docs/getting-started.md) · [Reference](docs/reference.md) (every variable, macro and
+command) · [Customizing](docs/customizing.md) ·
 [Adding a journal](docs/adding-a-journal.md) · [Transparency](docs/transparency.md) ·
 [Troubleshooting](docs/troubleshooting.md) · per-journal notes in `docs/journals/` ·
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
@@ -85,12 +86,14 @@ The same scripts work for every journal: only `JOURNAL` changes the width, fonts
 
 Every setting is a variable. Set it **before** loading `core/fig_core.gpt` to override the
 journal's value, or set it afterwards and re-run `load FIG_ROOT."/core/style.gpt"`.
-The full list, with defaults, is at the top of [`core/fig_core.gpt`](core/fig_core.gpt):
+The full reference, with defaults and what each journal changes, is in
+[docs/reference.md](docs/reference.md) (and at the top of [`core/fig_core.gpt`](core/fig_core.gpt)):
 
 | Area       | Variables |
 |------------|-----------|
-| Margins (cm) | `MARGIN_L`, `MARGIN_R`, `MARGIN_B`, `MARGIN_T` |
-| Frame, tics | `BORDER`, `BORDER_LW`, `TIC_LEN` (cm), `MTIC_RATIO`, `TIC_DIR`, `TIC_MIRROR`, `MINOR_TICS`, `TIC_FORMAT`, `GRID` |
+| Input      | `C`, `R`, `FIG_ROOT`, `JOURNAL`, `OUTNAME`, `WIDTH` |
+| Margins (cm) | `MARGIN_L`, `MARGIN_R`, `MARGIN_B`, `MARGIN_T` (per panel: `PANEL`, see below) |
+| Frame, tics | `BORDER`, `BORDER_LW`, `TIC_LEN` (cm), `MTIC_RATIO`, `TIC_DIR`, `TIC_MIRROR`, `MINOR_TICS`, `TIC_FORMAT`, `TIC_OFFSET_X/Y`, `GRID` |
 | Text       | `TEXT_PT`, `LABEL_PT`, `TITLE_PT`, `XLABEL_OFFSET`, `YLABEL_OFFSET` |
 | Legend     | `KEY_POS`, `KEY_BOX`, `KEY_SPACING`, `KEY_SAMPLEN`, `KEY_WIDTH` |
 | Data       | `LINE_LW`, `POINT_SIZE`, `PALETTE` |
@@ -144,6 +147,13 @@ default palette keeps every pair at Delta E (CIE76) >= 10 in normal vision and i
 blindness simulations; in grayscale some pairs are close (as with any 8 colours on one brightness
 axis), which is why `--check` ignores grayscale unless you add `--check-gray`.
 
+### Panels and axis labels
+
+For figures with several panels, or axis labels at the same distance from the figure edge in every
+figure, `core/layout.gpt` adds `eval PANEL(l, r, b, t)` (margins in cm), `eval XLABEL('..')`,
+`eval YLABEL('..')`, `eval Y2LABEL('..')`, `eval NOLABELS` and `PH(n, gap)`; see the
+[reference](docs/reference.md#6-layout-commands-corelayoutgpt).
+
 ## Tests
 
 ```sh
@@ -196,11 +206,12 @@ that every variant is derived correctly, that the default palette stays distingu
 ## Layout
 
 ```
-core/       fig_core.gpt (settings and terminal), style.gpt (set commands, PT/LBL/TTL), palette.gpt
+core/       fig_core.gpt (settings and terminal), style.gpt (set commands, PT/LBL/TTL), palette.gpt,
+            font.gpt (sans font detection), layout.gpt (PANEL, XLABEL, YLABEL: per-panel margins and labels)
 journals/   aps.gpt, nature.gpt, pnas.gpt, _template.gpt (start of a new journal)
 tests/      test figures, checks and the runner (run_tests.sh)
-examples/   three example figures and build.sh
-docs/       getting started, customizing, adding a journal, per-journal notes, troubleshooting
+examples/   four example figures and build.sh
+docs/       getting started, reference, customizing, adding a journal, transparency, per-journal notes, troubleshooting
 tools/palette_check/   palette checker and generator of core/palette.gpt, with its tests
 ```
 
