@@ -29,19 +29,27 @@ meta() { sed -n "s/^$2=//p" "$1.meta"; }          # meta FILE KEY
 ok()  { echo "ok   $1"; pass=$((pass+1)); }
 bad() { echo "FAIL $1"; fail=$((fail+1)); }
 
-for j in $journals; do
+# Two passes: the epslatex terminal (all column counts), then cairolatex (transparency; one and two
+# columns). cairolatex writes a page whose size is a whole number of points, up to 0.35 mm short, so
+# its size tolerance is 0.36 mm instead of 0.1 mm.
+for tt in epslatex cairolatex; do
+  tsuf=""; topt=""; TOL_MM=0.1
+  if [ "$tt" = cairolatex ]; then tsuf=_cairo; topt="; TERM_TYPE='cairolatex'"; TOL_MM=0.36; fi
+  export TOL_MM
+  for j in $journals; do
     for c in 1 1.5 2 3; do
+        [ "$tt" = cairolatex ] && case $c in 1|2) ;; *) continue;; esac
         name=${j}_$c
         # the layout test doubles as the "is this C allowed?" probe
-        out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'$sansopt" "$root/tests/test_layout.gpt" 2>&1)
+        out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'$sansopt$topt" "$root/tests/test_layout.gpt" 2>&1)
         if echo "$out" | grep -q "^ERROR: C="; then
             if ls "${name}"_* >/dev/null 2>&1; then bad "$name: rejected but left files behind"; else ok "$name rejected (not a column count of $j)"; fi
             continue
         fi
         if [ "$c" = 3 ]; then bad "$name: C=3 should be rejected"; continue; fi
         for t in layout lines fonts; do
-            tn=${name}_$t
-            [ "$t" = layout ] || out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'$sansopt" "$root/tests/test_$t.gpt" 2>&1)
+            tn=${name}_$t$tsuf
+            [ "$t" = layout ] || out=$(gnuplot -e "JOURNAL='$j'; C=$c; FIG_ROOT='$root'$sansopt$topt" "$root/tests/test_$t.gpt" 2>&1)
             if [ ! -f "$tn.meta" ]; then bad "$tn: gnuplot failed: $out"; continue; fi
             w=$(sed -n 's/^W=//p' "$tn.meta"); h=$(sed -n 's/^H=//p' "$tn.meta")
             engine=$(sed -n 's/^ENGINE=//p' "$tn.meta")
@@ -91,6 +99,8 @@ for j in $journals; do
         done
     done
 done
+done
+unset TOL_MM
 
 # Examples: each one must build for each journal, fit in its page and carry its axis labels
 for j in $journals; do
@@ -104,6 +114,7 @@ for j in $journals; do
             sine_cosine) want="Angle:1 Amplitude:1" ;;
             gaussian)    want="Value:1 Probability:1" ;;
             two_panel)   want="Angle:1 Value:1 (a):1 (b):1" ;;
+            alpha)       want="Value:1 Probability:1" ;;
             *)           want="" ;;
         esac
         size=$(pdfinfo "$pdf" | awk '/^Page size:/ {printf "%.4f %.4f", $3*2.54/72, $5*2.54/72}')

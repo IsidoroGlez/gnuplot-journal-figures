@@ -1,0 +1,33 @@
+############################################################
+# Example 4: overlapping normal distributions with real transparency. This uses the cairolatex
+# terminal (TERM_TYPE = "cairolatex"), which epslatex cannot do; the rest of the script is the same
+# as for any other figure. Writes alpha.tex and alpha-inc.pdf; compile alpha.tex from this
+# directory with the engine of the journal.
+#   make examples JOURNAL=pnas
+# Whether a journal accepts transparent figures is something to check in its guide.
+############################################################
+if (!exists("FIG_ROOT")) FIG_ROOT = ".."
+if (!exists("C"))        C = 1
+if (!exists("R"))        R = 0.75
+TERM_TYPE = "cairolatex"
+OUTNAME = "alpha"
+load FIG_ROOT."/core/fig_core.gpt"
+
+set xlabel 'Value'
+set ylabel 'Probability density'
+
+pdf(x, s) = exp(-x**2/(2*s**2)) / (s*sqrt(2*pi))
+
+set xrange [-5:5]
+set yrange [0:0.9]
+set xtics -4,2,4
+set ytics 0,0.2,0.8
+set samples 500
+set key top right
+
+# fill opacity 0.4, no outline; colours come from the palette
+set style fill transparent solid 0.4 noborder
+plot pdf(x, 0.5) with filledcurves y=0 lc rgb color_c3 title '$\sigma=0.5$', \
+     pdf(x, 1)   with filledcurves y=0 lc rgb color_c7 title '$\sigma=1$', \
+     pdf(x, 2)   with filledcurves y=0 lc rgb color_c4 title '$\sigma=2$'
+set output

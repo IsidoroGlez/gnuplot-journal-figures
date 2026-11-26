@@ -7,6 +7,7 @@ build/
 *.out
 *.bak
 *-inc.eps
+*-inc.pdf
 *-inc-eps-converted-to.pdf
 *-eps-converted-to.pdf
 

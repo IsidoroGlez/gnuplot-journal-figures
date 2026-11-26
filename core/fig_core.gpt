@@ -25,7 +25,8 @@
 #
 # VARIABLES (defaults below; journal profiles override some of them)
 #   geometry   WIDTH (cm, bypasses colwidth/C), MARGIN_L/R/B/T
-#   terminal   TERM_FONT, TERM_LW, TERM_HEADER (LaTeX preamble), TEX_ENGINE
+#   terminal   TERM_TYPE (epslatex | cairolatex: transparency), TERM_FONT, TERM_LW,
+#              TERM_HEADER (LaTeX preamble), TEX_ENGINE
 #   axes       BORDER, BORDER_LW, TIC_LEN, MTIC_RATIO, TIC_DIR, TIC_MIRROR, MINOR_TICS,
 #              TIC_FORMAT, TIC_OFFSET_X/Y, GRID
 #   text       TEXT_PT, LABEL_PT, TITLE_PT, XLABEL_OFFSET, YLABEL_OFFSET
@@ -68,6 +69,7 @@ if (!exists("TERM_FONT"))   TERM_FONT   = "cmr,10"      # "family,size" understo
 if (!exists("TERM_LW"))     TERM_LW     = 1.0           # global line-width multiplier
 if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage{amsmath}"   # LaTeX preamble (profile may replace it)
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"    # informative: engine needed to compile the .tex
+if (!exists("TERM_TYPE"))   TERM_TYPE   = "epslatex"    # "epslatex" (no transparency) or "cairolatex" (transparency, see docs/transparency.md)
 
 # Margins (cm, distance from figure edge to the plotting box)
 if (!exists("MARGIN_L"))    MARGIN_L = 1.7
@@ -118,7 +120,11 @@ W = exists("WIDTH") ? WIDTH : colwidth(C)
 if (W != W) { print sprintf("ERROR: C=%g not allowed for this journal (use %s)", C, COLS_HELP); exit gnuplot }
 H = R*W
 
-set term epslatex color size W cm, H cm font TERM_FONT lw TERM_LW standalone header TERM_HEADER
+if (TERM_TYPE ne "epslatex" && TERM_TYPE ne "cairolatex") { print sprintf("ERROR: TERM_TYPE='%s' (use epslatex or cairolatex)", TERM_TYPE); exit gnuplot }
+if (TERM_TYPE eq "epslatex")  set term epslatex color size W cm, H cm font TERM_FONT lw TERM_LW standalone header TERM_HEADER
+# cairolatex writes the graphics as <OUTNAME>-inc.pdf. Its page size is a whole number of points
+# (rounded down, up to 0.35 mm smaller than W x H); line widths use the same unit as epslatex.
+if (TERM_TYPE eq "cairolatex") set term cairolatex pdf color size W cm, H cm font TERM_FONT lw TERM_LW standalone header TERM_HEADER
 # gnuplot writes the name given here into \includegraphics, so the file is created in the
 # current directory and must be compiled from there.
 if (exists("OUTNAME")) set output OUTNAME.".tex"

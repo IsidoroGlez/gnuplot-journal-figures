@@ -11,8 +11,9 @@ set tmargin at screen 1 - MARGIN_T/H
 
 # --- frame and tics ---
 set border BORDER lw BORDER_LW
-# epslatex draws a tic of "scale 1" with a length of 63 * 0.05 bp = 0.111 cm
-TIC_UNIT = 0.1111
+# a tic of "scale 1" is 0.1111 cm long in epslatex (63 * 0.05 bp) and 0.1230 cm in cairolatex
+# (both measured on the PDFs: tests/run_tests.sh checks the resulting TIC_LEN)
+TIC_UNIT = (TERM_TYPE eq "cairolatex") ? 0.1230 : 0.1111
 eval sprintf("set tics %s scale %g, %g", TIC_DIR, TIC_LEN/TIC_UNIT, MTIC_RATIO*TIC_LEN/TIC_UNIT)
 if (TIC_MIRROR) { set xtics mirror; set ytics mirror } else { set xtics nomirror; set ytics nomirror }
 set format xy TIC_FORMAT

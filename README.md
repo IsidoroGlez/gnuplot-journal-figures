@@ -66,13 +66,14 @@ nothing. Use `WIDTH = <cm>` to set a width by hand.
 
 ## Examples
 
-Three small figures built only from known functions, each a plain gnuplot script you can copy:
+Four small figures built only from known functions, each a plain gnuplot script you can copy:
 
 | Script | Shows |
 |--------|-------|
 | [`examples/sine_cosine.gpt`](examples/sine_cosine.gpt) | one column; custom tic labels (`$\pi$`), curves that also differ in dash type so they survive grayscale |
 | [`examples/gaussian.gpt`](examples/gaussian.gpt)       | one column; normal distributions with a pattern-filled area (no transparency in `epslatex`) |
 | [`examples/two_panel.gpt`](examples/two_panel.gpt)     | two columns; two panels with `(a)` / `(b)` labels using `multiplot` and the journal's margins |
+| [`examples/alpha.gpt`](examples/alpha.gpt)             | one column; overlapping distributions with real transparency (`TERM_TYPE = "cairolatex"`) |
 
 ```sh
 make examples JOURNAL=aps        # PDFs in build/examples/aps/   (aps | nature | pnas; omit for the generic defaults)
@@ -93,7 +94,7 @@ The full list, with defaults, is at the top of [`core/fig_core.gpt`](core/fig_co
 | Text       | `TEXT_PT`, `LABEL_PT`, `TITLE_PT`, `XLABEL_OFFSET`, `YLABEL_OFFSET` |
 | Legend     | `KEY_POS`, `KEY_BOX`, `KEY_SPACING`, `KEY_SAMPLEN`, `KEY_WIDTH` |
 | Data       | `LINE_LW`, `POINT_SIZE`, `PALETTE` |
-| Terminal   | `TERM_FONT`, `TERM_LW`, `TERM_HEADER`, `TEX_ENGINE`, `SANS_FONT` (Nature, PNAS) |
+| Terminal   | `TERM_TYPE` (`epslatex` or `cairolatex`), `TERM_FONT`, `TERM_LW`, `TERM_HEADER`, `TEX_ENGINE`, `SANS_FONT` (Nature, PNAS) |
 
 Precedence: your variable, then the journal profile, then the core default.
 
@@ -160,6 +161,7 @@ text sizes from 5 to 24 pt, Greek letters and formulas. The runner checks automa
 - page size equals the nominal size (0.1 mm);
 - all fonts embedded, no Type 3 fonts;
 - no text outside the page, and both axis labels present;
+- every test also runs with `TERM_TYPE = "cairolatex"` (one and two columns; page size within 0.36 mm);
 - `PT(n, ...)` really gives n points, and the unwrapped text equals `TEXT_PT`, both measured as the
   real font size in the PDF (within 2%; 5% with Computer Modern, which has only fixed design
   sizes: `PT(14, ...)` comes out at 14.4 pt);
@@ -182,7 +184,8 @@ that every variant is derived correctly, that the default palette stays distingu
   session inherits the first one's settings.
 - **The output is written in the current directory.** gnuplot writes the file name you give to
   `set output` into `\includegraphics`, so compile from the directory that holds the `.tex`.
-- **No transparency.** `epslatex` has none; use patterned fills, or see [docs/transparency.md](docs/transparency.md) for `cairolatex`.
+- **No transparency with `epslatex`.** Use patterned fills, or `TERM_TYPE = "cairolatex"` for real
+  transparency (page size rounded to whole points); see [docs/transparency.md](docs/transparency.md).
 - **Legend width.** gnuplot measures legend entries from the raw LaTeX string, so entries with
   formulas can misalign their samples; `KEY_WIDTH` (negative to shrink) corrects it.
 - **Problems?** See [docs/troubleshooting.md](docs/troubleshooting.md) (missing font, cut-off labels, ...).

@@ -1,6 +1,6 @@
 # Transparency
 
-The terminal used by every profile, `epslatex`, has **no transparency**. Two ways around it:
+The default terminal, `epslatex`, has **no transparency**. Two ways around it:
 
 ## 1. Patterns instead of transparency (works everywhere)
 
@@ -14,33 +14,43 @@ plot inside(x) with filledcurves y=0 fs pattern 4 lc rgb color_c1 notitle, \
 Patterns also survive grayscale printing, which APS requires. Avoid dense patterns of small
 elements: APS asks to avoid shading and cross-hatching.
 
-## 2. `cairolatex` (real transparency, not integrated into the core)
+## 2. `cairolatex` (real transparency)
 
-gnuplot's `cairolatex pdf` terminal supports transparent fills. After loading the core, replace
-the terminal and open the output yourself (do **not** set `OUTNAME` before loading, or the core
-opens an `epslatex` file first):
+Set `TERM_TYPE = "cairolatex"` before loading the core. Everything else (profile, margins, `PT()`,
+palette, line widths) works as usual, and the fill style takes an opacity:
 
 ```gnuplot
-C = 1; R = 0.75
+FIG_ROOT = "/path/to/this/repo"; JOURNAL = "nature"; C = 1; R = 0.75
+TERM_TYPE = "cairolatex"
+OUTNAME   = "alpha"
 load FIG_ROOT."/core/fig_core.gpt"
 
-set term cairolatex pdf standalone color size W cm, H cm font TERM_FONT lw TERM_LW header TERM_HEADER
-set output "alpha.tex"
 set style fill transparent solid 0.4 noborder
 plot f(x,0.8) w filledcurves y=0 lc rgb color_c6 title '$\sigma=0.8$', \
      f(x,1.5) w filledcurves y=0 lc rgb color_c7 title '$\sigma=1.5$'
 set output
 ```
 
-Compile with the profile's engine (`pdflatex` for APS, `xelatex` for Nature and PNAS). Tried with
-those three profiles: they compile and the fonts are the right ones (Computer Modern for APS;
-Helvetica and StandardSymL for Nature and PNAS). Differences to know about:
+[`examples/alpha.gpt`](../examples/alpha.gpt) is a complete figure. Compile `alpha.tex` with the
+profile's engine (`pdflatex` for APS, `xelatex` for Nature and PNAS), as with `epslatex`.
 
-- The page size is rounded to whole points: 8.5 cm came out 240 pt (8.47 cm) instead of 240.9 pt,
-  Nature 249 pt instead of 249.4 pt, PNAS 246 pt instead of 246.6 pt (up to 0.3 mm short).
-- It is **not covered by `make test`**, and the size checks of the test suite would flag that
-  rounding at their 0.1 mm tolerance.
-- The output is `alpha.tex` plus `alpha-inc.pdf` (the graphics layer).
-- Whether a journal accepts figures with transparency, or flattens them, is something to check in its
-  guide. The Nature and PNAS guides (the PDFs) do not mention transparency at all, and the three
-  APS pages read for this repository did not either.
+What is the same as in `epslatex` (measured on the PDFs, and covered by `make test`):
+
+- font sizes (`PT(n, ...)`, `\normalsize` = `TEXT_PT`, the Nature macros) and the fonts embedded;
+- line widths: `lw 1` is 0.25 pt times `TERM_LW`;
+- the length of the tics (`TIC_LEN`; the core corrects for the different tic unit of the terminal).
+
+What differs:
+
+- **The page size is a whole number of points**, rounded down: 8.5 cm comes out as 240 pt (8.47 cm)
+  instead of 240.9 pt, Nature 249 pt instead of 249.4 pt, PNAS 246 pt instead of 246.6 pt (up to
+  0.35 mm short). `make test` allows 0.36 mm for `cairolatex` and 0.1 mm for `epslatex`.
+- The output is `<OUTNAME>.tex` plus `<OUTNAME>-inc.pdf` (the graphics layer); keep both together.
+- Only `epslatex` and `cairolatex` are supported by `TERM_TYPE`; any other value stops with an error.
+- With `epslatex`, `set style fill transparent solid 0.4` is only a lighter tint of the colour (checked
+  on `examples/alpha.gpt`): later areas hide earlier ones instead of blending with them. Use
+  `TERM_TYPE = "cairolatex"` for real transparency, or patterns if the journal does not accept it.
+
+Whether a journal accepts figures with transparency, or flattens them, is something to check in its
+guide. The Nature and PNAS guides (the PDFs) do not mention transparency at all, and the three
+APS pages read for this repository did not either.
