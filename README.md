@@ -30,6 +30,10 @@ xelatex myfig.tex        # pdflatex for APS; see the table below
 
 `myfig.pdf` is the figure, with the page size equal to the figure size.
 
+There is nothing to install: clone or download this repository to any folder and point `FIG_ROOT`
+at it. Only `core/` and `journals/` are read when a figure is built, so you can also copy just those
+two folders into a project to keep it self-contained.
+
 ## Requirements
 
 - gnuplot with the `epslatex` terminal (developed and tested with gnuplot 6.0).

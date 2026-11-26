@@ -4,6 +4,10 @@ Thanks for helping to make journal figures less painful. The most useful contrib
 journal profile, a correction to the numbers of an existing one (with the source), and a fix for a
 case where a figure comes out wrong.
 
+You are welcome to use, adapt and share this project (see the licence). Changes proposed here are
+reviewed and checked by the maintainer before anything is merged, so a pull request may take time
+or come back with questions; a fork is the quickest way to get your own version.
+
 ## Before you start
 
 ```sh
