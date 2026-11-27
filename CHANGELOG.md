@@ -1,8 +1,11 @@
 # Changelog
 
-All notable changes. Dates are ISO (YYYY-MM-DD). Not yet tagged or published.
+All notable changes. Dates are ISO (YYYY-MM-DD). Versions follow semantic versioning; 0.x means the
+values may still change, for instance when a journal updates its guidelines.
 
-## [Unreleased] - 2026-11-26
+## [0.1.0] - 2026-11-27
+
+First release.
 
 ### Added
 - `MAX_TEXT_PT` (Nature 7 pt, PNAS 8 pt): the default text of the layout and panels figures must not exceed it.
