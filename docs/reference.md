@@ -249,6 +249,7 @@ For several panels use `set multiplot` (see `examples/two_panel.gpt`).
 | Variable                       | Meaning                                                                                                 |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | `MIN_TEXT_PT`                  | Publisher's minimum font size in pt (APS 8.8, i.e. 2 mm numerals in Computer Modern; Nature 5; PNAS 6). |
+| `MAX_TEXT_PT`                  | Publisher's maximum font size in pt (Nature 7, PNAS 8; APS gives none). Checked on the default text of the `layout` and `panels` test figures, not on text you size with `PT(n, ...)`. |
 | `MIN_LW_PT`                    | Publisher's minimum line width in pt (APS 0.5, PNAS 0.25; Nature gives none).                           |
 | `MIN_POINT_MM`                 | Publisher's minimum data-point size in mm (APS 1; the others give none).                                |
 | `TEST_SANS_FONT` (environment) | Forces `SANS_FONT` for Nature and PNAS in `make test` and `examples/build.sh`.                          |

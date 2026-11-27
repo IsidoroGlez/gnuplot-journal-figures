@@ -5,6 +5,7 @@ All notable changes. Dates are ISO (YYYY-MM-DD). Not yet tagged or published.
 ## [Unreleased] - 2026-11-26
 
 ### Added
+- `MAX_TEXT_PT` (Nature 7 pt, PNAS 8 pt): the default text of the layout and panels figures must not exceed it.
 - Tests of the publishers' minimum text size and line width, measured in the PDF with `mutool`
   (`tests/pdf_limits.py`); profiles declare `MIN_TEXT_PT` and `MIN_LW_PT`.
 - `TERM_TYPE = "cairolatex"`: real transparency (`examples/alpha.gpt`, `docs/transparency.md`); every test also

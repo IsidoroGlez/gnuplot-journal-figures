@@ -24,8 +24,9 @@ if (!exists("TEXT_PT"))     TEXT_PT     = 7          # what \normalsize is set t
 load FIG_ROOT."/core/font.gpt"
 if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "xelatex"
 # Publisher minima, checked by tests/run_tests.sh against the real sizes in the PDF
-# (font size in pt; line width in pt). Nature: text 5-7 pt; no minimum line width is given.
+# (font size in pt; line width in pt). Nature: text 5-7 pt (the maximum applies to the default text of the layout test; PT(n, ...) above 7 is yours to avoid); no minimum line width is given.
 if (!exists("MIN_TEXT_PT")) MIN_TEXT_PT = 5
+if (!exists("MAX_TEXT_PT")) MAX_TEXT_PT = 7
 if (!exists("TERM_HEADER")) TERM_HEADER = "\\usepackage[no-math]{fontspec}\n\
     \\setsansfont{".SANS_FONT."}\n\
     \\renewcommand{\\familydefault}{\\sfdefault}\n\

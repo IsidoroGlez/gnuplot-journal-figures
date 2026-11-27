@@ -168,7 +168,7 @@ For each journal and each column count (and the core defaults) three test figure
 - no text outside the page, and both axis labels present;
 - every test also runs with `TERM_TYPE = "cairolatex"` (one and two columns; page size within 0.36 mm);
 - `PT(n, ...)` really gives n points, and the unwrapped text equals `TEXT_PT`, both measured as the real font size in the PDF (within 2%; 5% with Computer Modern, which has only fixed design sizes: `PT(14, ...)` comes out at 14.4 pt);
-- the publisher's minimum is met by the real sizes in the PDF: font size of all text >= `MIN_TEXT_PT` (APS 8.8 pt = 2 mm numerals in Computer Modern, Nature 5 pt, PNAS 6 pt) and width of every line >=`MIN_LW_PT` (APS 0.5 pt, PNAS 0.25 pt; Nature gives none), and every data marker >= `MIN_POINT_MM` (APS 1 mm).
+- the publisher's minimum is met by the real sizes in the PDF: font size of all text >= `MIN_TEXT_PT` and <= `MAX_TEXT_PT` (Nature 7 pt, PNAS 8 pt; only for the default text, `PT(n, ...)` sizes are yours) (APS 8.8 pt = 2 mm numerals in Computer Modern, Nature 5 pt, PNAS 6 pt) and width of every line >=`MIN_LW_PT` (APS 0.5 pt, PNAS 0.25 pt; Nature gives none), and every data marker >= `MIN_POINT_MM` (APS 1 mm).
 - Sub/superscripts are reported, not checked;
 - Nature's 5/6/7 pt macros come out as 5, 6 and 7 pt;
 - invalid column counts are refused without leaving files;

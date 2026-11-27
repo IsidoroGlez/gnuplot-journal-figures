@@ -31,6 +31,8 @@ From the artwork guide:
 - line art as vector files (AI, EPS, PDF), saved or exported directly from the application that made it, with text, data and lines editable; original research in RGB;
 - for the compiled final figure: recommended AI, EPS, PDF, PPT; **not accepted: BMP, GIF, GIMP, JPG, PNG, Tex, TIFF**; at most 50 MB per figure.
 
+`make test` checks that the default text is between 5 and 7 pt (`MIN_TEXT_PT`, `MAX_TEXT_PT`); text you size yourself with `PT(n, ...)` is not limited, so keep it within 5-7 pt.
+
 The guide gives no minimum line width; the profile uses a 0.5 frame width (0.125 pt).
 
 ## What the profile does

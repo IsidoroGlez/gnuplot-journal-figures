@@ -24,6 +24,7 @@ if (!exists("TEX_ENGINE"))  TEX_ENGINE  = "pdflatex"   # or xelatex / lualatex w
 # height, divide by the font's cap-height ratio) and line width in pt (lw 1 = 0.25 pt * TERM_LW).
 # tests/run_tests.sh checks the real sizes in the PDF against them.
 # if (!exists("MIN_TEXT_PT")) MIN_TEXT_PT = 5
+# if (!exists("MAX_TEXT_PT")) MAX_TEXT_PT = 7     # if the guide gives a maximum text size
 # if (!exists("MIN_LW_PT"))   MIN_LW_PT   = 0.25
 # if (!exists("MIN_POINT_MM")) MIN_POINT_MM = 1.0   # diameter of data points, mm (measured on the markers of the layout test)
 

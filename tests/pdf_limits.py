@@ -2,10 +2,11 @@
 """Measure the real font sizes and stroke widths in a PDF (needs mutool) and compare them
 with a publisher's minimum.
 
-Usage: python3 -I tests/pdf_limits.py FILE.pdf [--min-text PT] [--min-lw PT] [--min-point-mm MM] [--word W ...]
+Usage: python3 -I tests/pdf_limits.py FILE.pdf [--min-text PT] [--max-text PT] [--min-lw PT] [--min-point-mm MM] [--word W ...]
 
   --min-text PT   every piece of text must have a font size >= PT points (sub/superscripts,
                   recognised as short runs well below the main size, are reported but not checked)
+  --max-text PT   no text may have a font size above PT points (+1%); scripts are not checked
   --min-lw PT     every stroked line must be >= PT points wide
   --min-point-mm MM  every data marker must be >= MM millimetres across (markers are the small closed
                   paths, between 0.5 and 8 pt wide and high; the larger side of the box is used)
@@ -68,11 +69,13 @@ def main(argv):
     if not argv:
         print(__doc__)
         return 2
-    pdf, min_text, min_lw, min_pt, words = argv[0], None, None, None, []
+    pdf, min_text, max_text, min_lw, min_pt, words = argv[0], None, None, None, None, []
     i = 1
     while i < len(argv):
         if argv[i] == "--min-text":
             min_text = float(argv[i + 1]); i += 2
+        elif argv[i] == "--max-text":
+            max_text = float(argv[i + 1]); i += 2
         elif argv[i] == "--min-lw":
             min_lw = float(argv[i + 1]); i += 2
         elif argv[i] == "--min-point-mm":
@@ -92,8 +95,9 @@ def main(argv):
     widths = stroke_widths(pdf)
     smin = min((s for _, s in runs), default=float("nan"))
     wmin = min(widths, default=float("nan"))
-    print("text min=%.2f pt (%d runs; scripts min=%.2f)  lw min=%.3f pt (%d strokes)"
-          % (smin, len(runs), min((s for _, s in scripts), default=float("nan")), wmin, len(widths)))
+    print("text min=%.2f max=%.2f pt (%d runs; scripts min=%.2f)  lw min=%.3f pt (%d strokes)"
+          % (smin, max((s for _, s in runs), default=float("nan")), len(runs),
+             min((s for _, s in scripts), default=float("nan")), wmin, len(widths)))
     status = 0
     if min_pt is not None:
         marks = marker_sizes(pdf)
@@ -113,6 +117,11 @@ def main(argv):
     if min_text is not None and runs and smin < min_text - 0.005:
         small = sorted({(t, s) for t, s in runs if s < min_text - 0.005}, key=lambda x: x[1])[:5]
         print("FAIL: text below %.2f pt: %s" % (min_text, ", ".join("'%s' %.2f" % x for x in small)))
+        status = 1
+    smax = max((s for _, s in runs), default=float("nan"))
+    if max_text is not None and runs and smax > max_text * 1.01:
+        big = sorted({(t, s) for t, s in runs if s > max_text * 1.01}, key=lambda x: -x[1])[:5]
+        print("FAIL: text above %.2f pt: %s" % (max_text, ", ".join("'%s' %.2f" % x for x in big)))
         status = 1
     if min_lw is not None and widths and wmin < min_lw - 0.0005:
         print("FAIL: line width %.3f pt below %.3f pt" % (wmin, min_lw))

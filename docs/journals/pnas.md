@@ -28,7 +28,7 @@ From the digital art guide:
 - widths **8.7 cm** (1 column, 20.5 picas), **11.4 cm** (1.5 columns, 27 picas) and **17.8 cm**
   (2 columns, 42.125 picas); recommended maximum height **22.5 cm** (so keep `W * R <= 22.5`);
 - the same font in all figures, standard fonts (Arial, Helvetica, Times, Symbol, ...), **fonts embedded in vector files**;
-- text at least **6-8 pt** (so that the file can be reduced if necessary), checked to be at least 6 pt after reduction;
+- text at least **6-8 pt** (so that the file can be reduced if necessary), checked to be at least 6 pt after reduction (`make test` checks that the default text is between 6 and 8 pt, `MIN_TEXT_PT` and `MAX_TEXT_PT`; text you size with `PT(n, ...)` is not limited);
 - graph lines at least **0.25 pt** wide;
 - RGB colors show online; they shift when converted to CMYK for print.
 

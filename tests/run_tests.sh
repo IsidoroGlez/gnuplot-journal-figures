@@ -8,7 +8,7 @@
 #           math and the Nature macros
 # Real sizes are read from the PDF (tests/pdf_limits.py, needs mutool): the font size of every text
 # run, the width of every stroke and the size of every data marker, compared with the journal's
-# MIN_TEXT_PT / MIN_LW_PT / MIN_POINT_MM, and
+# MIN_TEXT_PT / MAX_TEXT_PT / MIN_LW_PT / MIN_POINT_MM, and
 # PT(n) / the unwrapped text compared with the nominal n / TEXT_PT (within 2%; 5% for pdflatex,
 # because Computer Modern only has fixed design sizes).
 # It also checks that invalid column counts are rejected and that no absolute paths are tracked.
@@ -60,21 +60,23 @@ for tt in epslatex cairolatex; do
             if ! res=$("$root/tests/check_pdf.sh" "$tn.pdf" "$w" "$h" $expect); then bad "${res#FAIL }"; continue; fi
             ok "$tn ($engine, $w x $h cm)"
             if [ "$have_mutool" = 1 ]; then
-                mt=$(meta "$tn" MIN_TEXT_PT); ml=$(meta "$tn" MIN_LW_PT); mp=$(meta "$tn" MIN_POINT_MM)
+                mt=$(meta "$tn" MIN_TEXT_PT); ml=$(meta "$tn" MIN_LW_PT); mp=$(meta "$tn" MIN_POINT_MM); xt=$(meta "$tn" MAX_TEXT_PT)
                 case $t in
-                    layout) lim="${mt:+--min-text $mt} ${ml:+--min-lw $ml} ${mp:+--min-point-mm $mp}";;
+                    layout) lim="${mt:+--min-text $mt} ${xt:+--max-text $xt} ${ml:+--min-lw $ml} ${mp:+--min-point-mm $mp}";;
+                    panels) lim="${mt:+--min-text $mt} ${xt:+--max-text $xt} ${ml:+--min-lw $ml}";;    # no data markers in that figure
                     lines)  lim="${ml:+--min-lw $ml}";;      # its labels are \tiny on purpose
                     *)      lim="";;
                 esac
-                if [ -n "$mt$ml$mp" ] && [ -n "$(echo $lim)" ]; then
+                if [ -n "$mt$ml$mp$xt" ] && [ -n "$(echo $lim)" ]; then
                     res=$(python3 -I "$root/tests/pdf_limits.py" "$tn.pdf" $lim) \
                         && ok "$tn real sizes meet the journal minimum (checked:$(echo " $lim")): $res" \
                         || bad "$tn: below the journal minimum: $res"
                 fi
                 if [ "$t" = layout ]; then
-                    for v in LABEL_PT TITLE_PT; do
+                    for v in TEXT_PT LABEL_PT TITLE_PT; do
                         x=$(meta "$tn" $v)
                         if [ -n "$mt" ] && awk -v x="$x" -v m="$mt" 'BEGIN{exit !(x>0 && x<m)}'; then bad "$tn: $v=$x is below the minimum $mt pt"; fi
+                        if [ -n "$xt" ] && awk -v x="$x" -v m="$xt" 'BEGIN{exit !(x>m)}'; then bad "$tn: $v=$x is above the maximum $xt pt"; fi
                     done
                 fi
             fi
@@ -149,6 +151,7 @@ if [ "$have_mutool" = 1 ]; then
     for f in nature_1_layout pnas_1_layout aps_1_layout default_1_layout; do [ -f "$f.pdf" ] && break; done
     if [ -f "$f.pdf" ]; then
         python3 -I "$root/tests/pdf_limits.py" "$f.pdf" --min-text 30 >/dev/null && bad "$f: text limit of 30 pt was not reported" || ok "text limit check fails when the text is too small ($f vs 30 pt)"
+        python3 -I "$root/tests/pdf_limits.py" "$f.pdf" --max-text 1 >/dev/null && bad "$f: text maximum of 1 pt was not reported" || ok "text maximum check fails when the text is too large ($f vs 1 pt)"
         python3 -I "$root/tests/pdf_limits.py" "$f.pdf" --min-lw 5 >/dev/null && bad "$f: line limit of 5 pt was not reported" || ok "line-width check fails when lines are too thin ($f vs 5 pt)"
         python3 -I "$root/tests/pdf_limits.py" "$f.pdf" --min-point-mm 10 >/dev/null && bad "$f: point limit of 10 mm was not reported" || ok "point-size check fails when the points are too small ($f vs 10 mm)"
     fi
