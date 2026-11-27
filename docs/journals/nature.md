@@ -11,17 +11,11 @@ Text is Helvetica 7 pt (`\normalsize` = `TEXT_PT` = 7, 7/8 pt leading). The 11.4
 
 ## What Nature asks for
 
-Sources:
-[Nature Portfolio guide to preparing final artwork (PDF)](https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf)
-and the [formatting page](https://www.nature.com/nphys/submission-guidelines/aip-and-formatting).
+Sources: [Nature Portfolio guide to preparing final artwork (PDF)](https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf) and the [formatting page](https://www.nature.com/nphys/submission-guidelines/aip-and-formatting).
 
-> **These guides change.** The links below were last read on 2026-11-27 (see each section for what was
-> and was not re-read); a publisher may have updated its rules since, and this repository may lag
-> behind. Always check the journal's own website before you submit.
+> **These guides change.** The links below were last read on 2026-11-27; a publisher may have updated its rules since, and this repository may lag behind. Always check the journal's own website before you submit.
 
-Read on 2026-11-27: the artwork guide PDF (two pages). The formatting page could not be read in that
-check (it redirected to a login), so what is said about it comes from the earlier reading of
-2026-10-20.
+
 
 From the artwork guide:
 

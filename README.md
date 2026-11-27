@@ -52,15 +52,13 @@ The comments at the top of each file in `journals/` summarise the same.
 
 Where the numbers come from (read on 2026-11-27 unless a journal page says otherwise):
 
-| Journal | Web page | Guide (PDF) |
-|---------|----------|-------------|
-| APS | [Style basics](https://journals.aps.org/authors/style-basics) | [APS Journals Style Guide for Authors](https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf) |
-| Nature | [Formatting guidelines](https://www.nature.com/nphys/submission-guidelines/aip-and-formatting) | [Guide to preparing final artwork](https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf) |
-| PNAS | [Manuscript formatting guidelines](https://www.pnas.org/author-center/submitting-your-manuscript#manuscript-formatting-guidelines) | [Digital art guide](https://www.pnas.org/pb-assets/authors/digitalart-1675347574760.pdf) |
+| Journal | Web page                                                                                                                           | Guide (PDF)                                                                                                                                  |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| APS     | [Style basics](https://journals.aps.org/authors/style-basics)                                                                      | [APS Journals Style Guide for Authors](https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf) |
+| Nature  | [Formatting guidelines](https://www.nature.com/nphys/submission-guidelines/aip-and-formatting)                                     | [Guide to preparing final artwork](https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf)                               |
+| PNAS    | [Manuscript formatting guidelines](https://www.pnas.org/author-center/submitting-your-manuscript#manuscript-formatting-guidelines) | [Digital art guide](https://www.pnas.org/pb-assets/authors/digitalart-1675347574760.pdf)                                                     |
 
-These guides may be out of date or have changed since they were read here. **Always check the
-requirements on the journal's own website before you submit.**
-A column count a journal does not offer is refused: the script stops with an error and writes nothing. Use `WIDTH = <cm>` to set a width by hand.
+These guides may be out of date or have changed since they were read here. **Always check the requirements on the journal's own website before you submit.** A column count a journal does not offer is refused: the script stops with an error and writes nothing. Use `WIDTH = <cm>` to set a width by hand.
 
 ## Documentation
 
@@ -69,7 +67,7 @@ A column count a journal does not offer is refused: the script stops with an err
 - [Reference](docs/reference.md) (every variable, macro and
   command)
 
--  [Customizing](docs/customizing.md)
+- [Customizing](docs/customizing.md)
 
 - [Adding a journal](docs/adding-a-journal.md)
 

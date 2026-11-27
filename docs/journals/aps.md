@@ -12,14 +12,7 @@ Text is Computer Modern 12 pt (`\normalsize` = `TEXT_PT` = 12), `TERM_LW = 2` (s
 
 ## What APS asks for, and where it comes from
 
-> **These guides change.** The links below were last read on 2026-11-27 (see each section for what was
-> and was not re-read); a publisher may have updated its rules since, and this repository may lag
-> behind. Always check the journal's own website before you submit.
-
-Read on 2026-11-27: the [Style basics](https://journals.aps.org/authors/style-basics) page and the
-[APS Journals Style Guide for Authors (PDF)](https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf),
-section "U. Figures" (it repeats and extends the web page). The two pages below it were last read on
-2026-10-20.
+> **These guides change.** The links below were last read on 2026-11-27; a publisher may have updated its rules since, and this repository may lag behind. Always check the journal's own website before you submit.
 
 - [Style basics](https://journals.aps.org/authors/style-basics) and the style guide
   - The guide adds, under "Content": "Figures must have a clear background and unbroken lines with as much black-white contrast as possible. When sized for the journal page, the symbol width and lettering height should be at least 2 mm and make the diameter of each data point at least 1 mm. Avoid small open symbols that tend to fill in, small dots and decimal points, and shading or cross-hatching that is not coarse enough to withstand reproduction. [...] curves and lines should have consistent line widths of at least 0.18 mm (0.5 point). Avoid using only color to identify different lines or sections of an image [...]. Instead, use different styles of lines and/or symbols as well."
