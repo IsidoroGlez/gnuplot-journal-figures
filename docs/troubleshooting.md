@@ -8,8 +8,7 @@ Nature and PNAS set their text in Helvetica through `fontspec`, so `xelatex` sto
 ! Package fontspec Error: The font "Helvetica" cannot be found.
 ```
 
-when no font with that name is installed. Since `core/font.gpt` was added, this rarely happens: unless you set `SANS_FONT` yourself, the profile picks the first installed family of Helvetica, Nimbus Sans, TeX Gyre Heros, Arimo, Arial (exact names from `fc-list : family`; on Windows, which has no `fc-list`, it uses Arial) and prints `fig_core: using SANS_FONT = '...'` when it is not Helvetica. The error appears only when none of them is installed (or `fc-list` is missing, e.g., on macOS or Linux without fontconfig). A fontconfig alias from Helvetica to a clone does **not**
-help (tried with Nimbus Sans): `fontspec` needs a font that exists under the name it is given. Name the clone instead, before loading `core/fig_core.gpt`:
+when no font with that name is installed. Since `core/font.gpt` was added, this rarely happens: unless you set `SANS_FONT` yourself, the profile picks the first installed family of Helvetica, Nimbus Sans, TeX Gyre Heros, Arimo, Arial (exact names from `fc-list : family`; on Windows, which has no `fc-list`, it uses Arial) and prints `fig_core: using SANS_FONT = '...'` when it is not Helvetica. The error appears only when none of them is installed (or `fc-list` is missing, e.g., on macOS or Linux without fontconfig). A fontconfig alias from Helvetica to a clone does **not** help (tried with Nimbus Sans): `fontspec` needs a font that exists under the name it is given. Name the clone instead, before loading `core/fig_core.gpt`:
 
 ```gnuplot
 SANS_FONT = "Nimbus Sans"      # or "TeX Gyre Heros"; both tested. Other names fontspec can find should work too
@@ -68,4 +67,3 @@ gnuplot -e "JOURNAL='aps'; FIG_ROOT='C:\tmp\mi carpeta\GNUPLOT'" "C:\tmp\mi carp
 ```
 
 `FIG_ROOT` itself may contain spaces and backslashes when it is inside single quotes. A misspelled variable (`JORUNAL`) is silently ignored and gives the generic defaults.
-
