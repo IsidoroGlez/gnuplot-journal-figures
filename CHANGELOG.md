@@ -14,7 +14,7 @@ First release.
 - `TERM_TYPE = "cairolatex"`: real transparency (`examples/alpha.gpt`, `docs/transparency.md`); every test also
   runs with it.
 - `core/font.gpt`: Nature and PNAS pick the first installed of Helvetica, Nimbus Sans, TeX Gyre Heros,
-  Arimo, Arial; `TEST_SANS_FONT` forces a font in the tests and examples.
+  Arimo, Arial (Arial on Windows); `TEST_SANS_FONT` forces a font in the tests and examples.
 - `core/layout.gpt`: margins in cm and axis labels centred on the panel at a fixed distance from the
   figure edge (`PANEL`, `XLABEL`, `YLABEL`, `Y2LABEL`, `NOLABELS`, `PH`).
 - `core/fig_core.gpt` and `core/style.gpt`: one base for margins, frame, tics, text, legend and

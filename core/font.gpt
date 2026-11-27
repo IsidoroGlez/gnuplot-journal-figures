@@ -4,9 +4,14 @@
 # Picks the first family that fontconfig lists, in this order:
 #   Helvetica, Nimbus Sans, TeX Gyre Heros, Arimo, Arial
 # (the journals ask for Helvetica or Arial; the others are metric-compatible clones).
+# On Windows: Arial, without looking for anything (see below).
 # If fc-list is missing or nothing matches, SANS_FONT = "Helvetica" (xelatex then reports
 # the missing font itself). Set SANS_FONT before loading fig_core.gpt to force a choice.
 ############################################################
-if (!exists("SANS_FONT")) SANS_FONT = system("for f in Helvetica 'Nimbus Sans' 'TeX Gyre Heros' Arimo Arial; do fc-list : family 2>/dev/null | grep -qE \"(^|,)$f(,|$)\" && { echo \"$f\"; break; }; done")
+# On Windows gnuplot runs commands through cmd.exe, which cannot run the sh loop below and has no
+# fc-list: there Arial (installed with Windows, and accepted by both journals) is used.
+# "echo %OS%" prints Windows_NT in cmd.exe and the literal text in sh.
+FONT_WIN = (strstrt(system("echo %OS%"), "Windows_NT") > 0)
+if (!exists("SANS_FONT")) SANS_FONT = FONT_WIN ? "Arial" : system("for f in Helvetica 'Nimbus Sans' 'TeX Gyre Heros' Arimo Arial; do fc-list : family 2>/dev/null | grep -qE \"(^|,)$f(,|$)\" && { echo \"$f\"; break; }; done")
 if (strlen(SANS_FONT) == 0) SANS_FONT = "Helvetica"
 if (SANS_FONT ne "Helvetica") print "fig_core: using SANS_FONT = '".SANS_FONT."'"
