@@ -52,6 +52,10 @@ The palette tool has its own `unittest` tests (`make test-palette`). `core/palet
 from `tools/palette_check/palette_check.py`: edit the palette there and run `make palette`, never
 edit the `.gpt` by hand (a test compares them).
 
+## Use of AI
+
+See [Authorship and use of AI](README.md#authorship-and-use-of-ai) in the README. If you use an AI assistant for a contribution, say so in the pull request; every change is checked by the maintainer in any case.
+
 ## Licence
 
 By contributing you agree that your contribution is released under the MIT licence of the

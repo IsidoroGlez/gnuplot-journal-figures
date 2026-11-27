@@ -200,6 +200,10 @@ tools/palette_check/   palette checker and generator of core/palette.gpt, with i
 
 To add a journal, copy `journals/_template.gpt`, fill in the values from its artwork guide, and run `make test` (the runner picks up every file in `journals/` not starting with `_`).
 
+## Authorship and use of AI
+
+The idea, the original implementation (the journal headers and the palette checker this repository started from) and the responsibility for the content are Isidoro González-Adalid Pemartín's, who reviews every change. Claude Code (Anthropic) was used as a programming assistant for part of the work: reorganizing the original files into a common core with journal profiles, the test suite (including the measurements of text size, line width, and point size in the PDFs), the `cairolatex` option, the font detection, and drafting the documentation. Commits made with its help carry a `Co-Authored-By: Claude` line. The values taken from the journals' guidelines should be checked against the journals' own pages.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). The journals' artwork guides are linked from `docs/journals/`, not

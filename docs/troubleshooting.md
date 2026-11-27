@@ -54,3 +54,18 @@ Use `KEY_WIDTH` (negative to shrink the key) or `KEY_SPACING` / `KEY_SAMPLEN`.
 ## Text set with `PT()` is not where I put it
 
 Text wrapped in a size is centered on its anchor, not aligned. Use the `center` keyword, or compensate for the position.
+
+## `Pango-WARNING ... couldn't load font "default Not-Rotated ..."` with `cairolatex`
+
+The `cairolatex` terminal passes the `TERM_FONT` family to gnuplot's text measuring (Pango), which does not know a font called `default` (Nature, PNAS) or `cmr` (APS), so it falls back to `Sans` and says so. The warning is harmless: the placement of every label in the `.tex` file is identical with `Sans` (checked on `examples/alpha.gpt`), and the text itself is typeset by LaTeX with the profile's fonts. It cannot be silenced by changing the family, because the same name sets `\rmdefault` in the document (APS needs `cmr`).
+
+## `Cannot load input from 'C:\tmp\mi'` (a path with spaces)
+
+The shell split the path of the script at the space. Quote the script path as well as the one inside `-e`:
+
+```powershell
+gnuplot -e "JOURNAL='aps'; FIG_ROOT='C:\tmp\mi carpeta\GNUPLOT'" "C:\tmp\mi carpeta\GNUPLOT\examples\sine_cosine.gpt"
+```
+
+`FIG_ROOT` itself may contain spaces and backslashes when it is inside single quotes. A misspelled variable (`JORUNAL`) is silently ignored and gives the generic defaults.
+
