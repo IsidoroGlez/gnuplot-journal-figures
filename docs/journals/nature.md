@@ -11,13 +11,25 @@ Text is Helvetica 7 pt (`\normalsize` = `TEXT_PT` = 7, 7/8 pt leading). The 11.4
 
 ## What Nature asks for
 
-From the [Nature Portfolio guide to preparing final artwork](https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf)
-(also see the [formatting page](https://www.nature.com/nphys/submission-guidelines/aip-and-formatting#figures)):
+Sources:
+[Nature Portfolio guide to preparing final artwork (PDF)](https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf)
+and the [formatting page](https://www.nature.com/nphys/submission-guidelines/aip-and-formatting).
 
-- widths 88 mm (one column) and 180 mm (two columns);
+> **These guides change.** The links below were last read on 2026-11-27 (see each section for what was
+> and was not re-read); a publisher may have updated its rules since, and this repository may lag
+> behind. Always check the journal's own website before you submit.
+
+Read on 2026-11-27: the artwork guide PDF (two pages). The formatting page could not be read in that
+check (it redirected to a login), so what is said about it comes from the earlier reading of
+2026-10-20.
+
+From the artwork guide:
+
+- widths for original research and review content: **88 mm** (one column) and **180 mm** (two columns). The other content types (Perspectives, News & Views, ...) have 58, 121 and 185 mm widths, which this profile does not offer; use `WIDTH = <cm>`;
+- maximum height depends on the length of the caption: for 88 mm wide figures about 130 mm (caption < 300 words), 180 mm (< 150 words) or 220 mm (< 50 words); for 180 mm wide figures about 185, 210 or 225 mm;
 - all text sans-serif, preferably Helvetica or Arial; **at most 7 pt, at least 5 pt**;
-- line art as vector files (AI, EPS, PDF);
-- a maximum figure height that depends on the length of the legend (see the table in the guide).
+- line art as vector files (AI, EPS, PDF), saved or exported directly from the application that made it, with text, data and lines editable; original research in RGB;
+- for the compiled final figure: recommended AI, EPS, PDF, PPT; **not accepted: BMP, GIF, GIMP, JPG, PNG, Tex, TIFF**; at most 50 MB per figure.
 
 The guide gives no minimum line width; the profile uses a 0.5 frame width (0.125 pt).
 
@@ -39,4 +51,4 @@ With a clone via `SANS_FONT`, the names are those of the clone (e.g. `NimbusSans
 
 ## Caveat
 
-epslatex's workflow is `fig.tex` + `fig-inc.eps`, and `fig.pdf` is the compiled result. The guide asks for editable vector artwork; check whether production prefers the PDF or another format.
+epslatex's workflow is `fig.tex` + `fig-inc.eps`, and `fig.pdf` is the compiled result. The guide lists `Tex` among the formats it does not accept, so submit the compiled **`fig.pdf`** (vector, with the fonts embedded and the text still text), not the `.tex`. If production prefers another vector format, convert the PDF; check the current instructions before submitting.

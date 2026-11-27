@@ -2,8 +2,9 @@
 # American Physical Society (Physical Review journals)
 # Values migrated from the former APS/APS_term.gpt.
 # C=1 one column, C=1.5 and C=2 one and a half and two columns (width = C * 8.5 cm).
-# Sources (checked 2026-10-20):
+# Sources (style basics page and style guide PDF read 2026-11-27; see docs/journals/aps.md):
 #   https://journals.aps.org/authors/style-basics
+#   https://res.cloudinary.com/apsphysics/image/upload/APS_Journals_Style_Guide_Authors022326_rwlapn.pdf
 #     - one column: 8.5 cm (3 3/8 in)   [official]
 #     - 1.5 or 2 columns are allowed "for more detailed figures" but no width is given there: the
 #       profile uses the one-column width times the number of columns (12.75 and 17.0 cm)

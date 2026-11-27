@@ -11,7 +11,7 @@ plot inside(x) with filledcurves y=0 fs pattern 4 lc rgb color_c1 notitle, \
      pdf(x, 1) lt 1 title '$\sigma=1$'
 ```
 
-Patterns also survive grayscale printing, which APS requires. Avoid dense patterns of small elements: APS asks to avoid shading and cross-hatching.
+Patterns also survive grayscale printing, which APS requires. Avoid dense patterns of small elements: APS asks to avoid shading and cross-hatching that is not coarse enough to withstand reproduction.
 
 ## 2. `cairolatex` (real transparency)
 

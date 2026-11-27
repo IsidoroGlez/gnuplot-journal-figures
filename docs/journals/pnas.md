@@ -13,7 +13,17 @@ Text is Helvetica 8 pt (`\normalsize` = `TEXT_PT` = 8), set up like the Nature p
 
 ## What PNAS asks for
 
-From the [PNAS digital art guide](https://www.pnas.org/pb-assets/authors/digitalart-1675347574760.pdf) (also [submitting your manuscript](https://www.pnas.org/author-center/submitting-your-manuscript#article-types)), checked 2026-10-20 against the PDF:
+Sources: the [PNAS digital art guide (PDF)](https://www.pnas.org/pb-assets/authors/digitalart-1675347574760.pdf) and the
+[manuscript formatting guidelines](https://www.pnas.org/author-center/submitting-your-manuscript#manuscript-formatting-guidelines).
+
+> **These guides change.** The links below were last read on 2026-11-27 (see each section for what was
+> and was not re-read); a publisher may have updated its rules since, and this repository may lag
+> behind. Always check the journal's own website before you submit.
+
+Checked against the PDF on 2026-10-20. In the check of 2026-11-27 the PNAS server refused automatic
+access to both pages, so they were **not** re-read: confirm the values below on the website.
+
+From the digital art guide:
 
 - widths **8.7 cm** (1 column, 20.5 picas), **11.4 cm** (1.5 columns, 27 picas) and **17.8 cm**
   (2 columns, 42.125 picas); recommended maximum height **22.5 cm** (so keep `W * R <= 22.5`);
